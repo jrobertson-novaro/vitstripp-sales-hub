@@ -100,10 +100,10 @@ section.panel .eyebrow{color:color-mix(in srgb,var(--rose) 50%,var(--on-green))}
 .aud button[aria-pressed="true"]{background:var(--on-green);color:var(--green);border-color:var(--on-green)}
 .who{font-size:17px;color:color-mix(in srgb,var(--on-green) 82%,transparent);max-width:64ch}
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.flip{perspective:1000px;border:0;background:none;padding:0;cursor:pointer;min-height:300px;text-align:left}
-.flip .in{position:relative;display:block;height:100%;min-height:300px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip{perspective:1000px;border:0;background:none;padding:0;cursor:pointer;min-height:350px;text-align:left}
+.flip .in{position:relative;display:block;height:100%;min-height:350px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
 .flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
-.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip .f{background:var(--card);color:var(--ink)}
 .flip .b{background:var(--rose-bg);color:var(--ink);transform:rotateY(180deg)}
 .flip small{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
@@ -111,7 +111,9 @@ section.panel .eyebrow{color:color-mix(in srgb,var(--rose) 50%,var(--on-green))}
 .flip q{quotes:none;font-family:var(--f-display);font-size:21px;line-height:1.2}
 .flip .b p{font-size:16px;line-height:1.5}
 .flip .feel{font-size:15px;color:var(--muted);line-height:1.45}
-.flip .b p{font-size:15.5px;line-height:1.45}
+.flip .b p{font-size:14.5px;line-height:1.45}
+.health{display:block;font-family:var(--f-display);font-size:16.5px;line-height:1.3;color:var(--green);padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--rose) 25%,transparent)}
+@media (prefers-color-scheme: dark){.health{color:var(--go)}}
 .say{display:block;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:10px}
 .say.ok{background:var(--go-bg);color:var(--go)} .say.no{background:var(--stop-bg);color:var(--stop);text-decoration:line-through;text-decoration-thickness:1px}
 .flip em{margin-top:auto;font-style:normal;font-size:13px;color:var(--muted)}
@@ -186,7 +188,7 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
   .why,.pains,.rules{grid-template-columns:minmax(0,1fr)}
   .aud{grid-template-columns:repeat(2,minmax(0,1fr))}
   .aud button{min-height:96px}
-  .flip,.flip .in{min-height:250px}
+  .flip,.flip .in{min-height:320px}
   .claim{flex-direction:column;align-items:flex-start}
   .stage{max-width:380px;width:100%}
 }
@@ -264,7 +266,15 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
   <div class="wrap stack" style="gap:20px">
     <p class="eyebrow">Benefits</p>
     <h2>What you can show and say.</h2>
-    <p class="lede">Every benefit here is a fact about the product. Use any of them in your video.</p>
+    <p class="lede">Lead with the health benefit, then back it up with the facts. Every line here is safe to use.</p>
+    <div class="claim">
+      <div class="stack" style="gap:6px">
+        <small>The health benefit · say it word for word</small>
+        <q>Chromium contributes to the maintenance of normal blood glucose levels.</q>
+        <p>This is why it's more than a convenient strip, and it's the only health line allowed. Each strip has chromium as well as Reducose®. Say it exactly like this, and never swap it for "lowers blood sugar" or "stops the crash".</p>
+      </div>
+      <button class="copy" type="button" data-copy="Chromium contributes to the maintenance of normal blood glucose levels.">Copy</button>
+    </div>
     <div class="bens">
       <div class="ben"><span class="emo">👅</span><b>Melts in seconds</b><span>No water, no tablets, nothing to swallow.</span></div>
       <div class="ben"><span class="emo">⏱️</span><b>Two strips, just before eating</b><span>2–3 minutes before a carb-heavy meal.</span></div>
@@ -279,14 +289,7 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
       <div class="ben"><span class="emo">💷</span><b>About £2 a meal</b><span>£29.99 for 15 servings. The 2 and 4-tin packs work out cheaper.</span></div>
       <div class="ben"><span class="emo">🍝</span><b>Made for carb-heavy meals</b><span>Pasta, bread, rice, potatoes, pizza, Christmas dinner.</span></div>
     </div>
-    <div class="claim">
-      <div class="stack" style="gap:6px">
-        <small>Optional: the one health line</small>
-        <q>Chromium contributes to the maintenance of normal blood glucose levels.</q>
-        <p>You don't need to mention chromium. But if you want a health line, this is the only one allowed. Use it word for word.</p>
-      </div>
-      <button class="copy" type="button" data-copy="Chromium contributes to the maintenance of normal blood glucose levels.">Copy</button>
-    </div>
+</div>
   </div>
 </section>
 
@@ -400,35 +403,35 @@ if(!RM){
 /* audiences */
 const AUD=[
  {k:"carbs",emo:"🍝",name:"Foodies and carb lovers",who:"They love bread, pasta, rice and takeaways, and they're tired of being told to give them up.",pains:[
-   {p:"Being told to give up the food they love",f:"Every diet says carbs are the enemy, and they're sick of hearing it.",fit:"It isn't a diet. Two strips before the meal, then they eat what they love.",ok:"I'm not giving up pasta",no:"Eat carbs without the spike"},
-   {p:"Guilt at every meal",f:"Pasta night comes with a side of guilt, every single time.",fit:"A simple pre-meal routine: two guava strips, 2–3 minutes before eating.",ok:"This is my pre-pasta routine now",no:"Guilt-free carbs, it blocks them"},
-   {p:"Feeling like the killjoy at dinner",f:"Picking at a salad while everyone else shares the garlic bread.",fit:"Pocket tin, no water. Two strips at the table and they're in.",ok:"Yes, I'm having the garlic bread",no:"The carb blocker for nights out"}]},
+   {p:"Being told to give up the food they love",f:"Every diet says carbs are the enemy, and they're sick of hearing it.",fit:"No cutting out carbs. Two strips with Reducose®, a white mulberry leaf extract, just before the meal, then they eat what they love.",ok:"I'm not giving up pasta",no:"Eat carbs without the spike"},
+   {p:"Guilt at every meal",f:"Pasta night comes with a side of guilt, every single time.",fit:"Reducose® has been studied in 15+ human clinical studies. Two strips, 2–3 minutes before eating.",ok:"This is my pre-pasta routine now",no:"Guilt-free carbs, it blocks them"},
+   {p:"Feeling like the killjoy at dinner",f:"Picking at a salad while everyone else shares the garlic bread.",fit:"A way to look after themselves and still join in. Pocket tin, no water, two strips at the table.",ok:"Yes, I'm having the garlic bread",no:"The carb blocker for nights out"}]},
  {k:"office",emo:"💼",name:"Office and desk workers",who:"Desk lunches, meal deals and somebody's birthday cake every week.",pains:[
-   {p:"No time to look after themselves",f:"Lunch in five minutes at the desk, between meetings, every day.",fit:"Melts in seconds. No tablets, no water, no faff.",ok:"The one thing I do for me before lunch",no:"Makes your meal deal healthy"},
-   {p:"Office cake guilt",f:"Someone's birthday every week, and the guilt of saying yes every time.",fit:"Small enough for a pocket. Two strips while the cake's being cut.",ok:"Yes, I'm having the cake",no:"Cancels out the cake"},
-   {p:"Stuck in the same lunch rut",f:"Same meal deal, same desk, same afternoon.",fit:"An easy habit: a tin in the desk drawer, two strips before lunch.",ok:"My desk drawer essential",no:"No more afternoon crash"}]},
+   {p:"No time to look after themselves",f:"Lunch in five minutes at the desk, between meetings, every day.",fit:"Something for their health that takes ten seconds. Melts on the tongue, no tablets, no water.",ok:"The one thing I do for me before lunch",no:"Makes your meal deal healthy"},
+   {p:"Office cake guilt",f:"Someone's birthday every week, and the guilt of saying yes every time.",fit:"Made for carb-heavy moments like this. Two strips while the cake's being cut.",ok:"Yes, I'm having the cake",no:"Cancels out the cake"},
+   {p:"Stuck in the same lunch rut",f:"Same meal deal, same desk, same afternoon.",fit:"Reducose®, studied in 15+ human clinical studies, in a tin that lives in the desk drawer.",ok:"My desk drawer essential",no:"No more afternoon crash"}]},
  {k:"mums",emo:"👜",name:"Mums and busy women",who:"Feeding everyone else first and eating on the go.",pains:[
-   {p:"Always putting themselves last",f:"Everyone else is fed and sorted first. They come last, every day.",fit:"Two strips take ten seconds. Something that's just for them.",ok:"Ten seconds that are just for me",no:"Gives you energy for the school run"},
-   {p:"Eating whatever's left over",f:"Crusts and cold fish fingers off the kids' plates instead of a proper meal.",fit:"One tin in the handbag covers 15 meals.",ok:"It lives in my handbag",no:"Stops you picking all day"},
-   {p:"Never a minute to sit down",f:"School run, work, clubs, eating in the car.",fit:"No water needed: in the car, at the café, at the school gate.",ok:"Part of my routine, even on mad days",no:"Keeps you going all day"}]},
+   {p:"Always putting themselves last",f:"Everyone else is fed and sorted first. They come last, every day.",fit:"Ten seconds for their own health: two strips before their main meal.",ok:"Ten seconds that are just for me",no:"Gives you energy for the school run"},
+   {p:"Eating whatever's left over",f:"Crusts and cold fish fingers off the kids' plates instead of a proper meal.",fit:"Made for carb-heavy meals, whatever they end up being. One tin in the handbag covers 15.",ok:"It lives in my handbag",no:"Stops you picking all day"},
+   {p:"Never a minute to sit down",f:"School run, work, clubs, eating in the car.",fit:"Looking after themselves without slowing down. No water: car, café, school gate.",ok:"Part of my routine, even on mad days",no:"Keeps you going all day"}]},
  {k:"gym",emo:"🏋️",name:"Gym and meal prep",who:"They train, plan their meals, and carbs are part of the plan.",pains:[
-   {p:"Feeling guilty about carbs",f:"They need carbs to train, but feel like they shouldn't enjoy them.",fit:"Made for carb-heavy meals. Two strips before the rice.",ok:"Carbs are part of my plan",no:"Helps you stay lean"},
-   {p:"Meal-prep burnout",f:"Twelve identical boxes every Sunday, and it's getting old.",fit:"An easy add to the routine: two strips before each carb-heavy box.",ok:"One extra step in my meal prep",no:"Boosts your metabolism"},
-   {p:"The cheat-meal guilt spiral",f:"The planned pizza turns into a weekend of regret.",fit:"Two strips before the pizza. Gluten, dairy and GMO free.",ok:"Enjoyed my pizza, no regrets",no:"Cheat meals won't count"}]},
+   {p:"Feeling guilty about carbs",f:"They need carbs to train, but feel like they shouldn't enjoy them.",fit:"Made for carb-heavy meals. Reducose® has been in 15+ human clinical studies. Two strips before the rice.",ok:"Carbs are part of my plan",no:"Helps you stay lean"},
+   {p:"Meal-prep burnout",f:"Twelve identical boxes every Sunday, and it's getting old.",fit:"One extra step that supports what they're already doing: two strips before each carb-heavy box.",ok:"One extra step in my meal prep",no:"Boosts your metabolism"},
+   {p:"The cheat-meal guilt spiral",f:"The planned pizza turns into a weekend of regret.",fit:"Made for carb-heavy meals like this one. Two strips before the pizza.",ok:"Enjoyed my pizza, no regrets",no:"Cheat meals won't count"}]},
  {k:"wellness",emo:"🌿",name:"Health-conscious",who:"They read labels, like the science and want simple habits.",pains:[
-   {p:"Overwhelmed by wellness advice",f:"Cut this, track that, buy this gadget. It's exhausting.",fit:"One simple step: two strips before carb-heavy meals. Chromium contributes to the maintenance of normal blood glucose levels.",ok:"One easy habit, that's it",no:"Balances your blood sugar"},
-   {p:"Burned by supplements that do nothing",f:"They're sick of buying things with nothing behind them.",fit:"Reducose® has been in 15+ human clinical studies and over 450 million servings.",ok:"15+ human clinical studies on the main ingredient",no:"Clinically proven to lower blood sugar"},
-   {p:"Thought they were eating well",f:"Porridge, smoothies, granola: they thought they were making the good choice.",fit:"A white mulberry leaf extract, made using only water.",ok:"I still have my porridge, I just do this first",no:"Makes carbs healthy"}]},
+   {p:"Overwhelmed by wellness advice",f:"Cut this, track that, buy this gadget. It's exhausting.",fit:"One simple step instead of ten: two strips before carb-heavy meals.",ok:"One easy habit, that's it",no:"Balances your blood sugar"},
+   {p:"Burned by supplements that do nothing",f:"They're sick of buying things with nothing behind them.",fit:"Reducose® has been in 15+ human clinical studies and over 450 million servings, and won ingredient awards in Asia and the USA.",ok:"15+ human clinical studies on the main ingredient",no:"Clinically proven to lower blood sugar"},
+   {p:"Thought they were eating well",f:"Porridge, smoothies, granola: they thought they were making the good choice.",fit:"A white mulberry leaf extract, made using only water, taken before the carbs they already eat.",ok:"I still have my porridge, I just do this first",no:"Makes carbs healthy"}]},
  {k:"party",emo:"🎄",name:"Christmas and party season",who:"December means dinners, buffets, work dos and mince pies.",pains:[
-   {p:"Saying no at every party",f:"Turning down the buffet while everyone else enjoys it.",fit:"Fits in a clutch or coat pocket, no water needed.",ok:"Saying yes to the buffet this year",no:"Party without the sugar crash"},
-   {p:"Wanting to enjoy Christmas dinner properly",f:"The best meal of the year, and they don't want to hold back.",fit:"Two strips before you sit down.",ok:"Going back for seconds, obviously",no:"No more food coma"},
-   {p:"Dreading the January guilt",f:"Weeks of party food, then the guilt kicks in.",fit:"It isn't a diet. 15 servings a tin, about £2 a meal.",ok:"Enjoying every bit of Christmas",no:"Undo the Christmas damage"}]}
+   {p:"Saying no at every party",f:"Turning down the buffet while everyone else enjoys it.",fit:"Looking after themselves and still saying yes. Fits in a clutch, no water needed.",ok:"Saying yes to the buffet this year",no:"Party without the sugar crash"},
+   {p:"Wanting to enjoy Christmas dinner properly",f:"The best meal of the year, and they don't want to hold back.",fit:"Made for the biggest carb plate of the year. Two strips before they sit down.",ok:"Going back for seconds, obviously",no:"No more food coma"},
+   {p:"Dreading the January guilt",f:"Weeks of party food, then the guilt kicks in.",fit:"Enjoying December without starting a diet. 15 servings a tin, about £2 a meal.",ok:"Enjoying every bit of Christmas",no:"Undo the Christmas damage"}]}
 ];
 let cur=0;
 function drawAud(){
   $("aud").innerHTML=AUD.map((a,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}"><span class="emo" aria-hidden="true">${a.emo}</span><b>${esc(a.name)}</b></button>`).join("");
   const a=AUD[cur]; $("whoText").textContent=a.who;
-  $("pains").innerHTML=a.pains.map(x=>`<button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><small>Pain point</small><q>${esc(x.p)}</q><p class="feel">${esc(x.f)}</p><em>Tap to see where it fits →</em></span><span class="b"><small>Where Gluco Control+ fits</small><p>${esc(x.fit)}</p><span class="say ok">✓ “${esc(x.ok)}”</span><span class="say no">✕ “${esc(x.no)}”</span></span></span></button>`).join("");
+  $("pains").innerHTML=a.pains.map(x=>`<button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><small>Pain point</small><q>${esc(x.p)}</q><p class="feel">${esc(x.f)}</p><em>Tap to see where it fits →</em></span><span class="b"><small>Where Gluco Control+ fits</small><span class="health">Contains chromium, which contributes to the maintenance of normal blood glucose levels.</span><p>${esc(x.fit)}</p><span class="say ok">✓ “${esc(x.ok)}”</span><span class="say no">✕ “${esc(x.no)}”</span></span></span></button>`).join("");
 }
 $("aud").addEventListener("click",e=>{const b=e.target.closest("button[data-i]"); if(!b) return; cur=+b.dataset.i; drawAud()});
 $("pains").addEventListener("click",e=>{const b=e.target.closest(".flip"); if(b) b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
