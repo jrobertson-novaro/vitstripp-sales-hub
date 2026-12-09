@@ -338,11 +338,11 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
 <section id="working">
   <div class="wrap stack" style="gap:20px">
     <p class="eyebrow">What's working on TikTok Shop UK</p>
-    <h2>Supplements are big, and small accounts sell plenty.</h2>
+    <h2>Supplements are big on TikTok Shop UK.</h2>
     <div class="stats">
       <div class="stat"><b data-n="10" data-pre="£" data-suf="m">£10m</b><span>a month through Nutrition and Wellness on TikTok Shop UK</span></div>
       <div class="stat"><b data-n="224" data-pre="£" data-suf="k">£224k</b><span>from the top supplement creator in the last 30 days</span></div>
-      <div class="stat"><b data-n="49" data-suf=" of 100">49 of 100</b><span>top supplement creators have under 10k followers, and made nearly half the sales</span></div>
+      <div class="stat"><b data-n="3.06" data-pre="£" data-suf="m">£3.06m</b><span>made by the top 100 supplement creators in the last 30 days</span></div>
       <div class="stat"><b data-n="65" data-suf="%">65%</b><span>of sales from the top supplement videos had ads behind them, so a good video gets pushed</span></div>
     </div>
     <div class="stack" style="gap:8px">
@@ -482,7 +482,7 @@ showQ();
 if(!RM && "IntersectionObserver" in window){
   const co=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; co.unobserve(e.target);
     const el=e.target, n=+el.dataset.n, pre=el.dataset.pre||"", suf=el.dataset.suf||""; const t0=performance.now();
-    const tick=t=>{ const p=Math.min(1,(t-t0)/1200), v=Math.round(n*(1-Math.pow(1-p,3))); el.textContent=pre+v+suf; if(p<1) requestAnimationFrame(tick) }; requestAnimationFrame(tick) }),{threshold:.6});
+    const tick=t=>{ const p=Math.min(1,(t-t0)/1200), d=(String(n).split(".")[1]||"").length, v=(n*(1-Math.pow(1-p,3))).toFixed(d); el.textContent=pre+v+suf; if(p<1) requestAnimationFrame(tick) }; requestAnimationFrame(tick) }),{threshold:.6});
   document.querySelectorAll("[data-n]").forEach(el=>co.observe(el));
 }
 
