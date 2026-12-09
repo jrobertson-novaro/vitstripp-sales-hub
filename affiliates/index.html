@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Gluco Control+ Affiliate Pack</title>
 <style>/* Fraunces + Inter (latin), embedded so the pack works offline */
@@ -13,8 +13,8 @@
 :root{
   --paper:#FAF9F6; --paper-2:#F1EEE7; --card:#FFFFFF;
   --ink:#17231C; --muted:#5C655F; --line:#E2DED5;
-  --green:#163423; --on-green:#F4F1EA;
-  --rose:#A3506F;
+  --green:#163423; --green-2:#1F4630; --on-green:#F4F1EA;
+  --rose:#A3506F; --rose-bg:#F6E7ED;
   --go:#2D6A45; --go-bg:#E4F1E8; --stop:#A8343B; --stop-bg:#F8E3E3; --care:#9A6412; --care-bg:#F8EEDB;
   --f-display:"Fraunces", Georgia, serif;
   --f-body:"Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -22,290 +22,349 @@
 @media (prefers-color-scheme: dark){:root{
   --paper:#101713; --paper-2:#16201B; --card:#1B2620;
   --ink:#ECEAE3; --muted:#A3ABA5; --line:#2A3630;
-  --green:#0C2117; --on-green:#EFEBE2; --rose:#DB9AB2;
+  --green:#0C2117; --green-2:#163423; --on-green:#EFEBE2; --rose:#DB9AB2; --rose-bg:#3A2530;
   --go:#7CC79A; --go-bg:#18301F; --stop:#EE8A8F; --stop-bg:#3A1A1C; --care:#E3B062; --care-bg:#33270F;
   color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 a{color:inherit}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,58px)}
-h2{font-size:clamp(26px,4.4vw,38px)}
+h1{font-size:clamp(36px,6.4vw,60px)}
+h2{font-size:clamp(27px,4.2vw,40px)}
 h3{font-size:19px}
 p{margin:0}
-.wrap{max-width:860px;margin:0 auto;padding-inline:clamp(16px,5vw,32px)}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:clamp(16px,5vw,32px)}
 .stack{display:flex;flex-direction:column;gap:14px}
-.eyebrow{font:600 12px/1.2 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
-.lede{font-size:18px;color:var(--muted);max-width:60ch}
-section{padding-block:clamp(44px,8vw,72px);border-top:1px solid var(--line)}
+.eyebrow{font:600 12.5px/1.2 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.lede{font-size:18px;color:var(--muted);max-width:62ch}
+section{padding-block:clamp(48px,8vw,84px);border-top:1px solid var(--line)}
 section.panel{background:var(--green);color:var(--on-green);border-top:0}
-section.panel .lede{color:color-mix(in srgb,var(--on-green) 75%,transparent)}
-section.panel .eyebrow{color:color-mix(in srgb,var(--rose) 55%,var(--on-green))}
+section.panel .lede{color:color-mix(in srgb,var(--on-green) 76%,transparent)}
+section.panel .eyebrow{color:color-mix(in srgb,var(--rose) 50%,var(--on-green))}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* rail */
 .rail{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.rail .wrap{display:flex;gap:18px;align-items:center;min-height:54px;overflow-x:auto;scrollbar-width:none}
+.rail .wrap{display:flex;gap:20px;align-items:center;min-height:56px;overflow-x:auto;scrollbar-width:none}
 .rail .wrap::-webkit-scrollbar{display:none}
+.rail .wrap>*{flex:none}
 .logo{font-family:var(--f-display);font-size:22px;font-weight:600;white-space:nowrap;text-decoration:none}
 .logo b{color:var(--rose);font-weight:600}
 .rail a.nav{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
 .rail a.nav:hover{color:var(--ink)}
-.hero{padding-block:clamp(40px,8vw,80px);border-top:0}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:8px}
-.facts div{padding:16px;border-left:1px solid var(--line)}
-.facts div:first-child{border-left:0}
-.facts b{display:block;font-family:var(--f-display);font-size:20px}
-.facts span{font-size:13.5px;color:var(--muted)}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
-.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.why small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
-.why b{display:block;font-family:var(--f-display);font-size:19px;line-height:1.2;margin-bottom:6px}
+
+/* hero */
+.hero{border-top:0;padding-block:clamp(32px,6vw,64px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,56px);align-items:center}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(22,52,35,.55);transform:rotate(1.2deg)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:14px;font-weight:500;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(28px,5vw,48px)}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.why small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.why b{display:block;font-family:var(--f-display);font-size:20px;line-height:1.2;margin-bottom:8px}
 .why p{font-size:15px;color:var(--muted)}
-.claim{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:14px;background:var(--go-bg);border:1px solid color-mix(in srgb,var(--go) 30%,transparent)}
-.claim q{font-family:var(--f-display);font-size:clamp(18px,2.6vw,22px);quotes:"“" "”";color:var(--ink)}
-.copy{flex:none;font:600 13px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+
+/* how to use */
+.how{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,5vw,56px);align-items:center}
+.stage{position:relative;aspect-ratio:1;border-radius:24px;background:radial-gradient(circle at 50% 42%,#FFFFFF 0 42%,#ECE7DC 78%);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.stage img{width:62%;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.strip{position:absolute;width:15%;aspect-ratio:1;border-radius:6px;background:linear-gradient(140deg,#E7A24D,#C9782A);box-shadow:0 8px 18px rgba(0,0,0,.35);left:50%;top:50%;opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.strip.s2{background:linear-gradient(140deg,#EBAE5E,#CE8236)}
+.stage .clock{position:absolute;right:14px;top:14px;font:600 13px var(--f-body);color:#163423;background:rgba(22,52,35,.09);padding:6px 10px;border-radius:999px;opacity:0;transition:opacity .4s}
+.stage .plate{position:absolute;bottom:-48%;font-size:min(30vw,130px);transition:bottom .6s cubic-bezier(.2,.8,.2,1)}
+.stage[data-s="0"] img{transform:none}
+.stage[data-s="1"] img,.stage[data-s="2"] img,.stage[data-s="3"] img{transform:translateY(-14%) scale(.82)}
+.stage[data-s="1"] .strip{opacity:1;transform:translate(-110%,40%) rotate(-12deg)}
+.stage[data-s="1"] .s2{transform:translate(10%,45%) rotate(9deg)}
+.stage[data-s="2"] .strip{opacity:.0;transform:translate(-50%,120%) scale(.2)}
+.stage[data-s="2"] .clock,.stage[data-s="3"] .clock{opacity:1}
+.stage[data-s="3"] .plate{bottom:-4%}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:background .25s,border-color .25s}
+.steps button i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper-2);font:700 15px var(--f-body);color:var(--muted)}
+.steps button b{display:block;font-family:var(--f-display);font-size:19px}
+.steps button span{font-size:14.5px;color:var(--muted)}
+.steps button[aria-current="true"]{border-color:var(--rose);background:var(--rose-bg)}
+.steps button[aria-current="true"] i{background:var(--rose);color:#fff}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.aud button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--on-green) 18%,transparent);background:color-mix(in srgb,var(--on-green) 6%,transparent);color:var(--on-green);cursor:pointer;text-align:left;min-height:124px;transition:transform .2s,background .2s}
+.aud button:hover{transform:translateY(-2px)}
+.aud .emo{font-size:34px;line-height:1}
+.aud b{font-size:15px;font-weight:600;line-height:1.25}
+.aud button[aria-pressed="true"]{background:var(--on-green);color:var(--green);border-color:var(--on-green)}
+.who{font-size:17px;color:color-mix(in srgb,var(--on-green) 82%,transparent);max-width:64ch}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flip{perspective:1000px;border:0;background:none;padding:0;cursor:pointer;min-height:210px;text-align:left}
+.flip .in{position:relative;display:block;height:100%;min-height:210px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .f{background:var(--card);color:var(--ink)}
+.flip .b{background:var(--rose-bg);color:var(--ink);transform:rotateY(180deg)}
+.flip small{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.flip .f small{color:var(--stop)} .flip .b small{color:var(--go)}
+.flip q{quotes:none;font-family:var(--f-display);font-size:21px;line-height:1.2}
+.flip .b p{font-size:16px;line-height:1.5}
+.flip em{margin-top:auto;font-style:normal;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.flip .in{transition:none}}
+
+/* benefits */
+.bens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ben{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.ben .emo{font-size:28px;line-height:1;margin-bottom:6px}
+.ben b{font-family:var(--f-display);font-size:18px;line-height:1.2}
+.ben span{font-size:14.5px;color:var(--muted)}
+.claim{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:18px;background:var(--go-bg);border:1px solid color-mix(in srgb,var(--go) 30%,transparent)}
+.claim small{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--go)}
+.claim q{font-family:var(--f-display);font-size:clamp(19px,2.6vw,23px);quotes:"“" "”"}
+.claim p{font-size:14.5px;color:var(--muted)}
+.copy{flex:none;font:600 13px var(--f-body);padding:10px 16px;min-height:40px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .copy.done{background:var(--go);border-color:var(--go);color:#fff}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;list-style:none}
-.steps li{counter-increment:s;background:color-mix(in srgb,var(--on-green) 8%,transparent);border-radius:14px;padding:16px}
-.steps li:before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font:700 13px var(--f-body);margin-bottom:8px}
-.steps b{display:block;font-family:var(--f-display);font-size:18px}
-.steps small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.steps span{display:block;font-size:14.5px;opacity:.88;margin-top:4px}
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.rule{border-radius:16px;padding:18px 20px}
-.rule.go{background:var(--go-bg)} .rule.stop{background:var(--stop-bg)} .rule.care{background:var(--care-bg);grid-column:1/-1}
-.rule h3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.qbar{flex:1;height:6px;border-radius:9px;background:var(--paper-2);overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--rose);width:0;transition:width .3s}
+.qcard{font-family:var(--f-display);font-size:clamp(24px,4vw,34px);line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtns button{min-height:54px;border-radius:14px;border:0;font:600 16px var(--f-body);cursor:pointer}
+.qbtns .y{background:var(--go);color:#fff} .qbtns .n{background:var(--stop);color:#fff}
+.qbtns button:disabled{opacity:.35;cursor:default}
+.qfb{border-radius:14px;padding:14px 16px;font-size:15.5px;display:none}
+.qfb.ok{display:block;background:var(--go-bg)} .qfb.bad{display:block;background:var(--stop-bg)}
+.qfb b{display:block;margin-bottom:2px}
+.qnext{align-self:flex-start;font:600 15px var(--f-body);padding:11px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule{border-radius:18px;padding:18px 20px}
+.rule.go{background:var(--go-bg)} .rule.stop{background:var(--stop-bg)} .rule.care{background:var(--care-bg)}
+.rule h3{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:18px}
 .rule h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .rule.go h3 i{background:var(--go)} .rule.stop h3 i{background:var(--stop)} .rule.care h3 i{background:var(--care)}
 .rule ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
-.swap{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
-.swap th,.swap td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.swap th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.swap td:first-child{color:var(--stop);text-decoration:line-through;text-decoration-thickness:1px}
-.swap td:last-child{color:var(--go);font-weight:500}
-.gen{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:16px}
-.gen .ctl{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
-.gen label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.gen select{font:500 15px var(--f-body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
-.btn{font:600 15px var(--f-body);padding:11px 18px;border-radius:999px;border:0;background:var(--rose);color:#fff;cursor:pointer;white-space:nowrap}
-.out{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
-.out .hook{font-family:var(--f-display);font-size:clamp(20px,3vw,26px);line-height:1.25}
-.stepq{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
-.stepq span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;font-size:12.5px;font-weight:700;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:500 14.5px var(--f-body);padding:10px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
-.chip[aria-checked="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
-.chip:focus-visible,.copy:focus-visible,.gen select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-.fmt{max-width:340px}
-.hooks-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.hooks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.hooks li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--paper);border-radius:12px;padding:12px 14px}
-.hooks q{font-family:var(--f-display);font-size:clamp(18px,2.6vw,22px);line-height:1.25;quotes:"“" "”"}
-.beats{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.beats li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:15px}
-.beats li b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);padding-top:3px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.qa div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.qa b{display:block;font-family:var(--f-display);font-size:17px;margin-bottom:4px}
-.qa p{font-size:15px;color:var(--muted)}
-.win{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.win div{border-left:3px solid var(--rose);padding:4px 0 4px 14px}
-.win b{display:block}
-.win span{font-size:15px;color:var(--muted)}
-.check{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.check li{display:flex;gap:10px;font-size:15.5px}
-.check li:before{content:"✓";color:var(--go);font-weight:700}
+
+/* formula */
+.beats{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.beats li{counter-increment:s;background:color-mix(in srgb,var(--on-green) 8%,transparent);border-radius:16px;padding:18px}
+.beats li:before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;font:700 13px var(--f-body);margin-bottom:10px}
+.beats b{display:block;font-family:var(--f-display);font-size:19px}
+.beats span{display:block;font-size:15px;opacity:.86;margin-top:4px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(32px,4.6vw,46px);line-height:1;color:var(--rose);margin-bottom:10px;white-space:nowrap}
+.stat span{font-size:14.5px;color:var(--muted)}
+.bar2{display:flex;height:42px;border-radius:12px;overflow:hidden;font:600 14px var(--f-body);color:#fff}
+.bar2 div{display:flex;align-items:center;padding-inline:14px;white-space:nowrap}
+.src{font-size:13px;color:var(--muted)}
+
+.check{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;font-size:16px;cursor:pointer;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--go);flex:none;margin:1px 0 0}
+.ready{font-weight:600;color:var(--go);min-height:1.6em}
 footer{padding-block:32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-direction:column;gap:8px}
-@media (max-width:720px){
-  .facts{grid-template-columns:repeat(2,1fr)} .facts div:nth-child(3){border-left:0} .facts div:nth-child(n+3){border-top:1px solid var(--line)}
-  .steps{grid-template-columns:1fr 1fr} .rules,.qa,.win{grid-template-columns:1fr}
-  .why{grid-template-columns:1fr}
-  .gen .ctl{grid-template-columns:1fr} .fmt{max-width:none} .hooks li{flex-direction:column} .claim{flex-direction:column;align-items:flex-start}
-  .beats li{grid-template-columns:1fr;gap:0}
+
+@media (max-width:900px){
+  .aud{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bens,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .beats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (max-width:720px){
+  .hero-grid,.how{grid-template-columns:minmax(0,1fr)}
+  .hero-img{transform:none;max-width:min(420px,100%)}
+  .why,.pains,.rules{grid-template-columns:minmax(0,1fr)}
+  .aud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aud button{min-height:96px}
+  .flip,.flip .in{min-height:170px}
+  .claim{flex-direction:column;align-items:flex-start}
+  .stage{max-width:380px;width:100%}
+}
+@media (max-width:420px){.stats,.beats{grid-template-columns:minmax(0,1fr)}.ben{padding:14px}.ben b{font-size:16px}.ben span{font-size:13.5px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.stage *,.hero-img{transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="rail"><div class="wrap">
   <a class="logo" href="#top">gluco<b>control+</b></a>
-  <a class="nav" href="#product">The product</a>
-  <a class="nav" href="#rules">Say / don't say</a>
+  <a class="nav" href="#how">How it works</a>
+  <a class="nav" href="#who">Who it's for</a>
+  <a class="nav" href="#benefits">Benefits</a>
+  <a class="nav" href="#rules">Say it or skip it</a>
   <a class="nav" href="#formula">Video formula</a>
-  <a class="nav" href="#generator">Hook builder</a>
   <a class="nav" href="#working">What's working</a>
-  <a class="nav" href="#comments">Comments</a>
 </div></header>
 
 <main id="top">
 <section class="hero">
-  <div class="wrap stack" style="gap:18px">
-    <p class="eyebrow">Affiliate pack · TikTok Shop UK</p>
-    <h1>Gluco Control+ in two minutes.</h1>
-    <p class="lede">A guava strip you put on your tongue before a carb-heavy meal. Here's what it is, why it sells, what to say, and a hook builder to get your first video made.</p>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="stack" style="gap:20px">
+        <p class="eyebrow">Affiliate pack · TikTok Shop UK</p>
+        <h1>Gluco Control+ in two minutes.</h1>
+        <p class="lede">A guava strip you put on your tongue before a carb-heavy meal. Here's what it is, who it's for, what to say, and what's selling right now.</p>
+        <div class="pills"><span class="pill">2 strips before a meal</span><span class="pill">No water</span><span class="pill">Guava flavour</span><span class="pill">£29.99 · 15 servings</span></div>
+      </div>
+      <img class="hero-img" src="img/hero.jpg" width="900" height="900" alt="Gluco Control+ tin with a single guava strip in front of it">
+    </div>
     <div class="why">
-      <div><small>What it is</small><b>Two guava strips, just before you eat.</b><p>Each strip has Reducose®, a white mulberry leaf extract, plus chromium. Melts on the tongue in seconds: no water, no tablets. 30 strips in a pocket tin.</p></div>
+      <div><small>What it is</small><b>Two guava strips, just before you eat.</b><p>Each strip has Reducose®, a white mulberry leaf extract, plus chromium. It melts on the tongue in seconds: no water, no tablets. 30 strips in a pocket tin.</p></div>
       <div><small>Why it's good</small><b>Real science, not hype.</b><p>Reducose® is made by Phynova, founded in Oxford, UK. It's been studied in 15+ human clinical studies, used in over 450 million servings since 2019, and won ingredient awards in Asia and the USA.</p></div>
-      <div><small>Why it'll sell</small><b>Everyone eats carbs. Nobody else is selling this.</b><p>No one else on TikTok Shop UK sells white mulberry. It's a strip you can show on camera, it fits every pasta night, meal deal and Christmas dinner, and it works out at about £2 a meal.</p></div>
+      <div><small>Why it'll sell</small><b>Everyone eats carbs. Nobody else sells this.</b><p>Supplements do around £10m a month on TikTok Shop UK, and no one else there sells white mulberry. It's a strip you can show on camera, and it works out at about £2 a meal.</p></div>
     </div>
   </div>
 </section>
 
-<section id="product">
-  <div class="wrap stack" style="gap:16px">
-    <p class="eyebrow">The product</p>
-    <h2>Four facts to know before you film.</h2>
-    <div class="facts">
-      <div><b>2 strips</b><span>one serving, taken together</span></div>
-      <div><b>Before you eat</b><span>2–3 minutes before a meal, as the tin says</span></div>
-      <div><b>No water</b><span>melts on the tongue, guava flavour</span></div>
-      <div><b>15 servings</b><span>30 strips in a pocket tin</span></div>
+<section id="how">
+  <div class="wrap">
+    <div class="how">
+      <div class="stage" id="stage" data-s="0" aria-hidden="true">
+        <img src="img/tin.jpg" width="700" height="700" alt="">
+        <span class="strip"></span><span class="strip s2"></span>
+        <span class="clock">2–3 min</span>
+        <span class="plate">🍝</span>
+      </div>
+      <div class="stack" style="gap:16px">
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps. Tap through them.</h2>
+        <ol class="steps" id="steps">
+          <li><button type="button" data-s="0" aria-current="true"><i>1</i><div><b>Open the tin</b><span>30 strips, 15 servings. Fits in a pocket or bag.</span></div></button></li>
+          <li><button type="button" data-s="1"><i>2</i><div><b>Two strips on the tongue</b><span>Always two. Two strips is one serving.</span></div></button></li>
+          <li><button type="button" data-s="2"><i>3</i><div><b>They melt in seconds</b><span>Guava flavour. No water, nothing to swallow.</span></div></button></li>
+          <li><button type="button" data-s="3"><i>4</i><div><b>Eat 2–3 minutes later</b><span>Made for carb-heavy meals: pasta, bread, rice, potatoes.</span></div></button></li>
+        </ol>
+      </div>
     </div>
-    <p style="color:var(--muted)">Best with carb-heavy meals: bread, pasta, rice, potatoes, pizza, the Christmas dinner.</p>
   </div>
 </section>
 
-<section id="rules">
-  <div class="wrap stack" style="gap:18px">
-    <p class="eyebrow">Say / don't say</p>
-    <h2>Talk about food and how it fits your day. Not health.</h2>
-    <p class="lede">TikTok checks supplement videos hard. One wrong word and the video loses its product link or gets taken down. The easy rule: talk about the meal, the moment and the strip, never about what it does to your body.</p>
+<section class="panel" id="who">
+  <div class="wrap stack" style="gap:20px">
+    <p class="eyebrow">Who it's for</p>
+    <h2>Pick an audience. See their pain points.</h2>
+    <p class="lede">Each audience has everyday moments they'll recognise. Tap a pain point to see where Gluco Control+ fits.</p>
+    <div class="aud" id="aud"></div>
+    <p class="who" id="whoText"></p>
+    <div class="pains" id="pains"></div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="wrap stack" style="gap:20px">
+    <p class="eyebrow">Benefits</p>
+    <h2>What you can show and say.</h2>
+    <p class="lede">Every benefit here is a fact about the product. Use any of them in your video.</p>
+    <div class="bens">
+      <div class="ben"><span class="emo">👅</span><b>Melts in seconds</b><span>No water, no tablets, nothing to swallow.</span></div>
+      <div class="ben"><span class="emo">⏱️</span><b>Two strips, just before eating</b><span>2–3 minutes before a carb-heavy meal.</span></div>
+      <div class="ben"><span class="emo">👜</span><b>Pocket tin</b><span>30 strips, 15 servings. Lives in a bag, desk or coat.</span></div>
+      <div class="ben"><span class="emo">🍹</span><b>Guava flavour</b><span>Sweet, light and gone fast.</span></div>
+      <div class="ben"><span class="emo">🍃</span><b>White mulberry leaf</b><span>Reducose®, extracted using only water.</span></div>
+      <div class="ben"><span class="emo">🔬</span><b>15+ human clinical studies</b><span>On Reducose®, the main ingredient.</span></div>
+      <div class="ben"><span class="emo">🌍</span><b>450 million+ servings</b><span>Since 2019, sold in 50+ countries.</span></div>
+      <div class="ben"><span class="emo">🏆</span><b>Award-winning ingredient</b><span>Ingredient awards in Asia (2025) and Asia and the USA (2026).</span></div>
+      <div class="ben"><span class="emo">🇬🇧</span><b>Developed in the UK</b><span>Reducose® is made by Phynova, founded in Oxford.</span></div>
+      <div class="ben"><span class="emo">🌾</span><b>Gluten, dairy and GMO free</b><span>It's on the tin.</span></div>
+      <div class="ben"><span class="emo">💷</span><b>About £2 a meal</b><span>£29.99 for 15 servings. The 2 and 4-tin packs work out cheaper.</span></div>
+      <div class="ben"><span class="emo">🍝</span><b>Made for carb-heavy meals</b><span>Pasta, bread, rice, potatoes, pizza, Christmas dinner.</span></div>
+    </div>
+    <div class="claim">
+      <div class="stack" style="gap:6px">
+        <small>Optional: the one health line</small>
+        <q>Chromium contributes to the maintenance of normal blood glucose levels.</q>
+        <p>You don't need to mention chromium. But if you want a health line, this is the only one allowed. Use it word for word.</p>
+      </div>
+      <button class="copy" type="button" data-copy="Chromium contributes to the maintenance of normal blood glucose levels.">Copy</button>
+    </div>
+  </div>
+</section>
+
+<section id="rules" style="background:var(--paper-2)">
+  <div class="wrap stack" style="gap:20px">
+    <p class="eyebrow">Say it or skip it?</p>
+    <h2>Ten seconds a go. Can you spot what gets a video pulled?</h2>
+    <p class="lede">TikTok checks supplement videos hard. One wrong word and the video loses its product link. Test yourself.</p>
+    <div class="quiz" aria-live="polite">
+      <div class="qtop"><span id="qn">1 / 12</span><div class="qbar"><i id="qbar"></i></div><span id="qscore">0 right</span></div>
+      <div class="qcard" id="qcard"></div>
+      <div class="qbtns"><button class="y" type="button" id="qy">✓ Say it</button><button class="n" type="button" id="qx">✕ Skip it</button></div>
+      <div class="qfb" id="qfb"></div>
+      <button class="qnext" type="button" id="qnext" hidden>Next</button>
+    </div>
     <div class="rules">
       <div class="rule go"><h3><i></i>Say freely</h3><ul>
         <li>"Two guava strips before a carb-heavy meal"</li>
         <li>"No water, melts in seconds, lives in my bag"</li>
-        <li>"A food supplement" and "white mulberry leaf extract"</li>
-        <li>"15+ human clinical studies", "over 450 million servings", "award-winning ingredient"</li>
-        <li>Your routine and your story: "part of my lunch now", "I'm not giving up pasta"</li>
+        <li>"15+ human clinical studies", "450 million servings"</li>
+        <li>Your routine and your story</li>
       </ul></div>
       <div class="rule stop"><h3><i></i>Never say or show</h3><ul>
-        <li>Weight loss, slimming, fat burning, before-and-after photos</li>
-        <li>Ozempic, Mounjaro, GLP-1, "jabs", "nature's Ozempic"</li>
-        <li>Diabetes, insulin, "lowers blood sugar", "stops spikes", "carb blocker"</li>
-        <li>Treats, cures, prevents, guaranteed, proven, "doctor approved"</li>
-        <li>Study percentages (42%, 75%) in captions or on screen</li>
+        <li>Weight loss, slimming, before-and-after photos</li>
+        <li>Ozempic, Mounjaro, GLP-1, "jabs"</li>
+        <li>Diabetes, insulin, "lowers blood sugar", "carb blocker"</li>
+        <li>Cures, prevents, proven, "doctor approved", study percentages</li>
       </ul></div>
       <div class="rule care"><h3><i></i>Handle with care</h3><ul>
-        <li><b>Your experience is fine, as experience:</b> "I didn't hit the 3pm wall today" is a story. "It stops the 3pm crash" is a claim.</li>
-        <li><b>Glucose monitors:</b> show yours and say what you're doing. Don't turn a reading into a result ("look, it lowered my sugar").</li>
-        <li><b>Label it:</b> keep TikTok's content disclosure on, and add #ad if you got a free sample.</li>
-        <li><b>Prices:</b> say "check the orange basket for today's price". Don't promise a discount.</li>
+        <li>Your experience is fine as experience, not as a promise</li>
+        <li>Glucose monitors: show yours, don't turn a reading into a result</li>
+        <li>Keep content disclosure on, #ad if you got a free sample</li>
+        <li>Prices: "check the orange basket", no promised discounts</li>
       </ul></div>
     </div>
-    <div class="claim">
-      <div class="stack" style="gap:6px">
-        <small style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--go)">Optional: the one health line</small>
-        <q>Chromium contributes to the maintenance of normal blood glucose levels.</q>
-        <p style="font-size:14.5px;color:var(--muted)">You don't need to explain chromium, and most videos won't use this. But if someone asks "does it actually do anything?", this is the only health sentence allowed. Use it word for word.</p>
-      </div>
-      <button class="copy" type="button" data-copy="Chromium contributes to the maintenance of normal blood glucose levels.">Copy</button>
-    </div>
-    <h3 style="margin-top:10px">Quick swaps</h3>
-    <table class="swap">
-      <thead><tr><th>Instead of</th><th>Say</th></tr></thead>
-      <tbody>
-        <tr><td>"It lowers your blood sugar"</td><td>"It's made for carb-heavy meals"</td></tr>
-        <tr><td>"Helps you lose weight"</td><td>"Means I can still enjoy my pasta"</td></tr>
-        <tr><td>"Blocks the carbs"</td><td>"Two strips before the big meals"</td></tr>
-        <tr><td>"Cures sugar cravings"</td><td>"I just wasn't thinking about snacks"</td></tr>
-        <tr><td>"Better than Ozempic"</td><td>Don't mention it at all</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
 <section class="panel" id="formula">
-  <div class="wrap stack" style="gap:18px">
+  <div class="wrap stack" style="gap:20px">
     <p class="eyebrow">Video formula</p>
-    <h2>Four beats, 20 to 40 seconds.</h2>
-    <p class="lede">Selfie-style, real and unpolished beats a glossy ad. Film it on your phone, in your kitchen, your car or your desk.</p>
-    <ol class="steps">
-      <li><small>0–3 sec</small><b>Hook</b><span>Something weird, surprising or contrarian. Stop the scroll.</span></li>
-      <li><small>3–10 sec</small><b>The problem</b><span>One relatable moment: the meal deal, the office cake, the pasta coma.</span></li>
-      <li><small>10–25 sec</small><b>In use</b><span>Tin out, two strips on the tongue, then you tuck into a real carb-heavy meal.</span></li>
-      <li><small>Last 5 sec</small><b>Soft CTA</b><span>"It's in the orange basket" or "linked below". No hard sell.</span></li>
+    <h2>Four beats.</h2>
+    <p class="lede">Real, selfie-style and unpolished beats a glossy ad.</p>
+    <ol class="beats">
+      <li><b>Hook</b><span>The first 2–4 seconds. Stop the scroll.</span></li>
+      <li><b>Pain point</b><span>A moment your audience knows. Pick one from "Who it's for".</span></li>
+      <li><b>Product in use</b><span>Tin out, two strips on the tongue, then the meal.</span></li>
+      <li><b>Natural CTA</b><span>"It's in the orange basket" or "linked below". No hard sell.</span></li>
     </ol>
   </div>
 </section>
 
-<section id="generator">
-  <div class="wrap stack" style="gap:16px">
-    <p class="eyebrow">Hook builder</p>
-    <h2>Pick who you're talking to. Pick their problem. Get the hook.</h2>
-    <p class="lede">The best videos start with a moment people recognise, not the product. Choose your audience, choose the pain point they'd nod along to, and you'll get three hooks and a script. Every line is already inside the rules: change the words to sound like you, keep the meaning.</p>
-    <div class="gen">
-      <div class="stepq"><span>1</span>Who are you talking to?</div>
-      <div class="chips" id="g-aud" role="radiogroup" aria-label="Audience"></div>
-      <div class="stepq"><span>2</span>What's their problem?</div>
-      <div class="chips" id="g-pain" role="radiogroup" aria-label="Pain point"></div>
-      <div class="stepq"><span>3</span>How do you want to film it?</div>
-      <label class="fmt">Format<select id="g-format"></select></label>
-      <div class="out" aria-live="polite">
-        <div class="hooks-head"><b>Three hooks to try</b><button class="copy" type="button" id="g-shuffle">New hooks</button></div>
-        <ol class="hooks" id="g-hooks"></ol>
-        <ol class="beats">
-          <li><b>Problem</b><span id="g-problem"></span></li>
-          <li><b>In use</b><span id="g-use"></span></li>
-          <li><b>Film it</b><span id="g-tip"></span></li>
-          <li><b>CTA</b><span id="g-cta"></span></li>
-          <li><b>Caption</b><span id="g-caption"></span></li>
-        </ol>
-        <div class="row"><button class="copy" type="button" id="g-copy-all">Copy full script</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="working" class="panel">
-  <div class="wrap stack" style="gap:16px">
+<section id="working">
+  <div class="wrap stack" style="gap:20px">
     <p class="eyebrow">What's working on TikTok Shop UK</p>
-    <h2>What top supplement videos have in common.</h2>
-    <p class="lede">From the best-selling supplement videos on TikTok Shop UK over the last 30 days (Kalodata, 9 December 2026).</p>
-    <div class="win">
-      <div><b>Small creators win</b><span>Most top sellers have 1k–50k followers, several under 5k. You don't need a big following.</span></div>
-      <div><b>30 to 55 seconds</b><span>The sweet spot. Short skits and longer "diary" videos also work, but start here.</span></div>
-      <div><b>"Sound familiar?" hooks</b><span>Open on a list of moments people recognise: the 3pm crash, the pasta coma, the office cake.</span></div>
-      <div><b>Curiosity and reveals</b><span>"Honestly, what the…" or "Had you in the first half" keeps people watching to see the product.</span></div>
-      <div><b>Friend-to-friend hooks</b><span>This month's top supplement videos open like a tip from a mate: "woman to woman…", "so glad my bestie put me onto these", "didn't expect this little strip to be so convenient".</span></div>
-      <div><b>Reply to comments</b><span>Answer a real comment with a new video. Easy to make and it ranks well.</span></div>
-      <div><b>Routine and diaries</b><span>"Part of my routine" and "week 2 update" beat hard selling. Show it living in your day.</span></div>
-      <div><b>Value per meal</b><span>Cheaper supplements sell at £7–£20, so frame it: 15 servings a tin, about £2 a meal.</span></div>
-      <div><b>What gets videos pulled</b><span>Rival videos use #glp, #prediabetes, "blood sugar control" and "get shredded". Don't copy them. That's exactly what we can't say.</span></div>
+    <h2>Supplements are big, and small accounts sell plenty.</h2>
+    <div class="stats">
+      <div class="stat"><b data-n="10" data-pre="£" data-suf="m">£10m</b><span>a month through Nutrition and Wellness on TikTok Shop UK</span></div>
+      <div class="stat"><b data-n="224" data-pre="£" data-suf="k">£224k</b><span>from the top supplement creator in the last 30 days</span></div>
+      <div class="stat"><b data-n="49" data-suf=" of 100">49 of 100</b><span>top supplement creators have under 10k followers, and made nearly half the sales</span></div>
+      <div class="stat"><b data-n="65" data-suf="%">65%</b><span>of sales from the top supplement videos had ads behind them, so a good video gets pushed</span></div>
     </div>
-  </div>
-</section>
-
-<section id="comments">
-  <div class="wrap stack" style="gap:16px">
-    <p class="eyebrow">Comments</p>
-    <h2>What people will ask, and what you say.</h2>
-    <div class="qa">
-      <div><b>"Does it work?"</b><p>"The main ingredient has been in 15+ human clinical studies and over 450 million servings. And chromium contributes to the maintenance of normal blood glucose levels."</p></div>
-      <div><b>"I'm diabetic / on medication. Can I take it?"</b><p>"Please check with your GP or pharmacist first." Nothing more.</p></div>
-      <div><b>"Will it help me lose weight?"</b><p>"It's not a weight-loss product. It's for enjoying your meals."</p></div>
-      <div><b>"Is it like Ozempic?"</b><p>"No, it's nothing like a medicine. It's a mulberry leaf extract you take just before food."</p></div>
-      <div><b>"Can I just take one?"</b><p>"Always two. That's one serving."</p></div>
-      <div><b>"When do I take it?"</b><p>"Two strips, 2–3 minutes before a carb-heavy meal."</p></div>
-      <div><b>"What does it taste like?"</b><p>"Guava. Sweet and gone in seconds."</p></div>
-      <div><b>"£29.99 is a lot."</b><p>"There are 15 servings in a tin, so it's about £2 a meal, less on the 2 and 4-tin packs. And you only need it for your carb-heavy meals."</p></div>
-      <div><b>"Pregnant or breastfeeding?"</b><p>"Check with your doctor before using any food supplement."</p></div>
+    <div class="stack" style="gap:8px">
+      <b>Where the top 100 creators' sales came from</b>
+      <div class="bar2"><div style="flex:64;background:var(--green)">Video 64%</div><div style="flex:36;background:var(--rose)">Live 36%</div></div>
     </div>
+    <p class="src">Kalodata estimates for TikTok Shop UK, last 30 days to 9 December 2026. Kalodata usually reads lower than TikTok's own numbers.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap stack" style="gap:14px">
+  <div class="wrap stack" style="gap:16px">
     <p class="eyebrow">Before you post</p>
     <h2>Five-second check.</h2>
-    <ul class="check">
-      <li>No weight loss, diabetes, Ozempic or "lowers sugar" in the words, captions, hashtags or on screen</li>
-      <li>No health promises. If there's a health line at all, it's the chromium one, word for word</li>
-      <li>Two strips, shown before the meal</li>
-      <li>Content disclosure on, #ad if you got a free sample</li>
-      <li>Product linked, and the CTA says "orange basket" or "linked below"</li>
+    <ul class="check" id="check">
+      <li><label><input type="checkbox">No weight loss, diabetes, Ozempic or "lowers sugar" in the words, captions, hashtags or on screen</label></li>
+      <li><label><input type="checkbox">No health promises. If there's a health line, it's the chromium one, word for word</label></li>
+      <li><label><input type="checkbox">Two strips, shown before the meal</label></li>
+      <li><label><input type="checkbox">Content disclosure on, #ad if you got a free sample</label></li>
+      <li><label><input type="checkbox">Product linked</label></li>
     </ul>
+    <p class="ready" id="ready" aria-live="polite"></p>
   </div>
 </section>
 </main>
@@ -318,95 +377,119 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
 </footer>
 
 <script>
-const AUD = {
-  office:{name:"Office and desk workers", caption:"Desk drawer essential 🍃 #mealdeal #officelife #wfh #ad", pains:[
-    {name:"The meal deal nap", problem:"The sandwich, crisps and coffee lunch, then a heavy, foggy afternoon.", use:"Tin out of the desk drawer, two strips on your tongue, then the meal deal on camera.",
-     hooks:["Nobody warns you the meal deal comes with a free nap.","Sandwich, crisps, coffee. Then I'm useless till 5.","If your lunch comes in a cardboard triangle, watch this.","Me at 3pm after a meal deal vs me now.","The most dangerous words in an office: 'shall we do Greggs?'"]},
-    {name:"Office cake, every week", problem:"Somebody's birthday, somebody's leaving, somebody baked. There's always cake.", use:"Two strips while the cake's being cut, then you take a slice.",
-     hooks:["There's cake in the office kitchen again. Third time this week.","POV: someone says 'there's cake in the kitchen' and you're prepared.","Things you only get if your office does cake every Friday.","I've worked out why everyone's quiet at 3pm. It's the cake."]},
-    {name:"Lunch at my desk in 5 minutes", problem:"No proper break, lunch eaten one-handed between meetings.", use:"Strips out of your pocket mid-meeting-day, then lunch at the desk.",
-     hooks:["I eat lunch at my desk in six minutes. This lives in my drawer.","Desk drawer tour, but it's actually useful.","No water, no tablets, no faff. A guava strip before lunch.","Back-to-back meetings, lunch at the desk. My one rule."]}]},
-  carbs:{name:"Foodies and carb lovers", caption:"Still eating the pasta 🍝 #pasta #foodtok #carbs #ad", pains:[
-    {name:"Not giving up carbs", problem:"Every plan says cut the carbs. You love them and you're not giving them up.", use:"Two strips on your tongue, then straight into a big plate of pasta, rice or chips.",
-     hooks:["Every diet says cut carbs. I said no.","I'm not giving up bread. Don't ask me to.","Bread, pasta, rice, potatoes. I'm eating all of it.","Low carb? In this economy? With this much garlic bread?"]},
-    {name:"The pasta coma", problem:"A big bowl of pasta, and then you're done for the evening.", use:"Two strips, wait a couple of minutes, then the big bowl of carbonara.",
-     hooks:["The pasta coma is real and I'm done pretending it isn't.","Why am I putting a strip on my tongue before pasta?","Big bowl of carbonara. One extra step first.","If you've ever needed a lie-down after lasagne, this is for you."]},
-    {name:"Takeaway night", problem:"Friday chippy, curry night, pizza: the meals you actually look forward to.", use:"Strips out while the takeaway's being unpacked, then you dig in.",
-     hooks:["Friday chippy rules in my house.","This bowl of rice is basically two cans of fizzy drink. I'm still eating it.","Takeaway night, but I've got a plan.","Rating my local takeaways, but there's one thing I do first."]}]},
-  mums:{name:"Mums and busy women", caption:"In my bag, always 👜 #mumlife #whatsinmybag #ad", pains:[
-    {name:"Eating the kids' leftovers", problem:"Your lunch is cold fish fingers and half a jam sandwich off someone else's plate.", use:"Tin out of the bag, two strips, then the leftovers (be honest).",
-     hooks:["Mum diet: cold fish fingers off someone else's plate.","I haven't eaten a hot meal since 2019.","Things nobody tells you: you'll live on your kids' crusts.","What I eat in a day as a mum, and yes, the crusts count."]},
-    {name:"Toast for dinner again", problem:"Feeding everyone else, then grabbing whatever's quick for yourself.", use:"Two strips while the toaster's on, then the toast.",
-     hooks:["Dinner tonight was toast. Again.","When you've fed everyone else, this is what you eat.","Busy mum lunch: whatever's left in the cupboard.","The only thing I do for myself before dinner."]},
-    {name:"Life on the go", problem:"School run, work, clubs, eating in the car and out of your bag.", use:"Tin out of the handbag at the table or in the car, two strips, then you eat.",
-     hooks:["Things in my handbag that make me look like I've got my life together.","What's in my bag, but it's actually useful.","Restaurant tonight. Here's what's in my pocket.","No water, no tablets. A guava strip that lives in my bag."]}]},
-  gym:{name:"Gym and meal prep", caption:"Meal prep, one extra step 💪 #mealprep #gymtok #ad", pains:[
-    {name:"Carbs are in the plan", problem:"Carbs fuel your training, but you want to feel in control of them.", use:"Two strips on your tongue, then your post-gym rice and chicken.",
-     hooks:["Carbs aren't the enemy. Here's how I fit them in.","Post-gym carbs, but I do one thing first.","I eat a lot of rice and I'm not sorry.","What I do before my biggest carb meal of the day."]},
-    {name:"Meal prep boredom", problem:"Twelve boxes of rice and chicken, every single week.", use:"Box out of the fridge, two strips, then you eat it on camera.",
-     hooks:["Rice and chicken, rice and chicken. Here's my one change.","Meal prep Sunday, but with one extra step.","What twelve boxes of rice look like, and what I do before each one.","Meal prep tip nobody gives you."]},
-    {name:"Cheat meal / refeed day", problem:"The planned pizza night you've earned.", use:"Two strips before the pizza box opens.",
-     hooks:["Cheat meal tonight. Here's my one rule.","Refeed day. Pizza. Two strips first.","I don't do cheat days. I do planned pizza.","The gym bro guide to a Friday night takeaway."]}]},
-  curious:{name:"Wellness and glucose-curious", caption:"Glucose monitor diaries 📈 #glucosemonitor #cgm #ad", pains:[
-    {name:"Wearing a glucose monitor", problem:"You've got a monitor on and you're curious what your food is doing.", use:"Show the monitor and app, two strips before the meal, eat, check back later. Describe what you see, no medical talk.",
-     hooks:["I wore a glucose monitor and ate the same breakfast twice.","Rating every 'healthy' breakfast by what my glucose monitor showed.","What my glucose monitor showed me about porridge.","Day 3 of wearing a glucose monitor and I have questions."]},
-    {name:"'Healthy' food that isn't", problem:"Some 'healthy' foods aren't as gentle as you think.", use:"The 'healthy' food on the counter, two strips, then you eat it anyway.",
-     hooks:["Porridge is not the health food you think it is.","Granola is just biscuits in a bowl. Fight me.","Your 'healthy' smoothie has a secret.","Foods I thought were healthy until I wore a glucose monitor."]},
-    {name:"Building a routine", problem:"You like habits that are easy to keep.", use:"Strips as part of your lunch routine, same time every day.",
-     hooks:["Wellness habits that actually stuck this year.","Part of my routine now: guava strips before lunch.","Week 1 update: same meal, same time, two strips first.","The easiest habit I've ever kept."]}]},
-  party:{name:"Christmas and party season", caption:"Party season sorted 🎄 #christmas #christmasdinner #ad", pains:[
-    {name:"Christmas dinner", problem:"The biggest carb plate of the year, and you're having all of it.", use:"Two strips before you sit down, then the full plate.",
-     hooks:["Christmas dinner plan: eat all of it.","Roasties, Yorkshires, stuffing, pigs in blankets. Yes to all of it.","POV: you're going back for thirds on Christmas Day.","My one Christmas dinner rule."]},
-    {name:"Work dos and nights out", problem:"Buffets, canapés and party food, several nights a week.", use:"Tin in your coat or clutch, two strips before the buffet.",
-     hooks:["Things I'm packing for the work Christmas do.","What's in my clutch for the Christmas party.","Christmas party buffet: I came prepared.","Getting ready for the work do, but I'm being smart about it."]},
-    {name:"Mince pie season", problem:"Mince pies, selection boxes and the Boxing Day buffet, all in a few weeks.", use:"Two strips, then the mince pie (or three).",
-     hooks:["Mince pie count this week: don't ask.","Boxing Day buffet. Round two.","Mince pie season is here. Here's my plan.","New year, same love of bread. Here's my plan."]}]}
-};
-const FORMATS = {
-  talk:{name:"Talking head", tip:"Straight to camera, one take, natural light."},
-  pov:{name:"POV / skit", tip:"Act out the moment first (the cake arrives, the menu lands), then the tin comes out."},
-  wiedi:{name:"What I eat in a day", tip:"Clips of each meal, strips before the carb-heavy one."},
-  bag:{name:"What's in my bag / desk", tip:"Tip things out one by one, the tin last."},
-  reveal:{name:"Sound familiar? list", tip:"Put 3 moments on screen ('the meal deal nap, the pasta coma…'), then bring the tin out."},
-  greenscreen:{name:"Green screen myth-bust", tip:"Food behind you, you react, then show the strips."},
-  monitor:{name:"Glucose monitor test", tip:"Same meal on two days, show the app, describe the line, no claims."},
-  diary:{name:"Testing diary", tip:"'Week 1 update': same meal, same time, what you noticed. Experience only, no results."},
-  reply:{name:"Comment reply", tip:"Start with 'Replying to @…' and answer a real question using the comment answers below."}
-};
-const CTAS = ["It's in the orange basket if you want to try it.","I've linked it below.","Tap the basket. Guava, by the way.","It's linked. Two strips, that's it."];
-const $=id=>document.getElementById(id), pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+{
+const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let aud="carbs", pain=0;
-const fmtSel=$("g-format");
-for(const [k,v] of Object.entries(FORMATS)) fmtSel.add(new Option(v.name,k));
-function chips(el,items,cur,on){
-  el.innerHTML=items.map(([k,n])=>`<button type="button" class="chip" role="radio" aria-checked="${k==cur}" data-k="${esc(k)}">${esc(n)}</button>`).join("");
-  el.onclick=e=>{const b=e.target.closest(".chip"); if(b) on(b.dataset.k)};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* how it works */
+const stage=$("stage"), stepBtns=[...document.querySelectorAll("#steps button")];
+let si=0, auto=null;
+function setStep(i){ si=i; stage.dataset.s=i; stepBtns.forEach((b,k)=>b.setAttribute("aria-current",k===i)) }
+stepBtns.forEach((b,i)=>b.addEventListener("click",()=>{ clearInterval(auto); auto=null; setStep(i) }));
+if(!RM){
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting && auto===null && si===0){ auto=setInterval(()=>setStep((si+1)%4),2600) } else if(!e.isIntersecting && auto){ clearInterval(auto); auto=null } }) },{threshold:.4});
+  io.observe(stage);
 }
-function drawAud(){ chips($("g-aud"),Object.entries(AUD).map(([k,v])=>[k,v.name]),aud,k=>{aud=k;pain=0;drawAud();drawPain();gen()}) }
-function drawPain(){ chips($("g-pain"),AUD[aud].pains.map((p,i)=>[String(i),p.name]),String(pain),k=>{pain=+k;drawPain();gen()}) }
-let hooks=[];
-function gen(){
-  const a=AUD[aud], p=a.pains[pain], f=FORMATS[fmtSel.value];
-  hooks=shuffle(p.hooks).slice(0,3);
-  $("g-hooks").innerHTML=hooks.map((h,i)=>`<li><q>${esc(h)}</q><button class="copy" type="button" data-i="${i}">Copy</button></li>`).join("");
-  $("g-problem").textContent=p.problem;
-  $("g-use").textContent=p.use;
-  $("g-tip").textContent=f.tip;
-  $("g-cta").textContent=pick(CTAS);
-  $("g-caption").textContent=a.caption;
+
+/* audiences */
+const AUD=[
+ {k:"carbs",emo:"🍝",name:"Foodies and carb lovers",who:"They love bread, pasta, rice and takeaways, and they're not giving them up.",pains:[
+   ["Every plan says cut the carbs","They don't want to. Gluco Control+ isn't a diet: two strips before the meal and they eat what they love."],
+   ["The big bowl of pasta is the best part of the week","Made for carb-heavy meals. Two strips, 2–3 minutes before."],
+   ["Takeaway night","A pocket tin they can bring to the table. No water needed."]]},
+ {k:"office",emo:"💼",name:"Office and desk workers",who:"Desk lunches, meal deals and somebody's birthday cake every week.",pains:[
+   ["A meal deal lunch most days","Lives in a desk drawer. Two strips before lunch, no water."],
+   ["Cake in the office every week","Small enough for a pocket, quick enough to take while the cake's being cut."],
+   ["No proper lunch break","Melts in seconds. No tablets, no water, no faff."]]},
+ {k:"mums",emo:"👜",name:"Mums and busy women",who:"Feeding everyone else first and eating on the go.",pains:[
+   ["Eating the kids' leftovers","One tin in the handbag covers 15 meals."],
+   ["Toast for dinner, again","Two strips while the toaster's on. Nothing to prepare."],
+   ["Always on the move","No water needed: in the car, at the café, at the school gate."]]},
+ {k:"gym",emo:"🏋️",name:"Gym and meal prep",who:"They train, plan their meals, and carbs are part of the plan.",pains:[
+   ["Carbs are part of the plan","Made for carb-heavy meals. Two strips before the rice."],
+   ["The same meal-prep boxes every week","Easy to add to a routine: two strips before each box."],
+   ["The planned cheat meal","Two strips before the pizza. Gluten, dairy and GMO free."]]},
+ {k:"curious",emo:"📈",name:"Glucose-curious",who:"They wear glucose monitors or follow glucose content, and they like the science.",pains:[
+   ["Curious what their food is doing","Reducose® has been studied in 15+ human clinical studies. Chromium contributes to the maintenance of normal blood glucose levels."],
+   ["'Healthy' food that isn't as gentle as it looks","A white mulberry leaf extract, made using only water."],
+   ["Want habits that actually stick","Two strips before carb-heavy meals. Easy to remember, easy to keep."]]},
+ {k:"party",emo:"🎄",name:"Christmas and party season",who:"December means dinners, buffets, work dos and mince pies.",pains:[
+   ["Christmas dinner, the biggest carb plate of the year","Two strips before you sit down."],
+   ["Work dos and buffets most weeks","Fits in a clutch or coat pocket."],
+   ["Mince pies, selection boxes, Boxing Day","15 servings a tin, about £2 a meal. The 2 and 4-tin packs work out cheaper."]]}
+];
+let cur=0;
+function drawAud(){
+  $("aud").innerHTML=AUD.map((a,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}"><span class="emo" aria-hidden="true">${a.emo}</span><b>${esc(a.name)}</b></button>`).join("");
+  const a=AUD[cur]; $("whoText").textContent=a.who;
+  $("pains").innerHTML=a.pains.map(([p,f])=>`<button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><small>Pain point</small><q>${esc(p)}</q><em>Tap to see where it fits →</em></span><span class="b"><small>Where Gluco Control+ fits</small><p>${esc(f)}</p><em>Tap to flip back</em></span></span></button>`).join("");
 }
-$("g-hooks").onclick=e=>{const b=e.target.closest("button[data-i]"); if(b) copy(b,hooks[+b.dataset.i])};
-fmtSel.onchange=gen; $("g-shuffle").onclick=gen;
-drawAud(); drawPain(); gen();
+$("aud").addEventListener("click",e=>{const b=e.target.closest("button[data-i]"); if(!b) return; cur=+b.dataset.i; drawAud()});
+$("pains").addEventListener("click",e=>{const b=e.target.closest(".flip"); if(b) b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+drawAud();
+
+/* copy */
 function copy(btn,text){
-  const done=()=>{btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent="Copied";btn.classList.add("done");setTimeout(()=>{btn.textContent=btn.dataset.l;btn.classList.remove("done")},1500)};
-  const fallback=()=>{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}t.remove();if(ok)done();else{btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent="Copy blocked: select the text";setTimeout(()=>{btn.textContent=btn.dataset.l},2500)}};
+  const lbl=btn.textContent, done=()=>{btn.textContent="Copied";btn.classList.add("done");setTimeout(()=>{btn.textContent=lbl;btn.classList.remove("done")},1500)};
+  const fallback=()=>{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}t.remove();if(ok)done();else{btn.textContent="Select the text to copy";setTimeout(()=>{btn.textContent=lbl},2500)}};
   try{ navigator.clipboard ? navigator.clipboard.writeText(text).then(done,fallback) : fallback() }catch(_){ fallback() }
 }
-document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b,b.dataset.copy));
-$("g-copy-all").onclick=e=>copy(e.target,["AUDIENCE: "+AUD[aud].name+" / "+AUD[aud].pains[pain].name,"HOOK OPTIONS:\n- "+hooks.join("\n- "),"PROBLEM: "+$("g-problem").textContent,"IN USE: "+$("g-use").textContent,"FILM IT: "+$("g-tip").textContent,"CTA: "+$("g-cta").textContent,"CAPTION: "+$("g-caption").textContent].join("\n"));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy(b,b.dataset.copy)));
+
+/* quiz */
+const Q=[
+ ["Two strips before a carb-heavy meal",1,"That's just how you take it."],
+ ["It blocks the carbs",0,"\"Carb blocker\" claims aren't allowed. Say \"made for carb-heavy meals\" instead."],
+ ["Melts in seconds, no water needed",1,"A product fact. Show it."],
+ ["Nature's Ozempic",0,"Never mention Ozempic, Mounjaro, GLP-1 or jabs, even as a comparison."],
+ ["Chromium contributes to the maintenance of normal blood glucose levels",1,"The one allowed health line, as long as it's word for word."],
+ ["Lowers your blood sugar",0,"That's a medical claim. Use the chromium line word for word, or leave it out."],
+ ["I'm not giving up pasta",1,"Your own story. That's what sells."],
+ ["Helped me drop a dress size",0,"No weight-loss claims or before-and-afters, ever."],
+ ["Studied in 15+ human clinical studies",1,"True for Reducose®, the main ingredient."],
+ ["Safe for diabetics",0,"Never mention diabetes. If someone asks, say \"check with your GP first\"."],
+ ["It stops the 3pm crash",0,"That's a promise. \"I didn't hit the 3pm wall today\" is fine, as your own experience."],
+ ["Lives in my bag, I take it everywhere",1,"Routine and convenience. Perfect."]
+];
+let qi=0, score=0, order=[...Q.keys()];
+for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+function showQ(){
+  const q=Q[order[qi]];
+  $("qn").textContent=`${qi+1} / ${Q.length}`; $("qbar").style.width=(qi/Q.length*100)+"%";
+  $("qcard").textContent=`“${q[0]}”`; $("qfb").className="qfb"; $("qfb").innerHTML="";
+  $("qy").disabled=$("qx").disabled=false; $("qnext").hidden=true;
+}
+function answer(say){
+  const q=Q[order[qi]], ok=(say?1:0)===q[1]; if(ok) score++;
+  $("qscore").textContent=`${score} right`;
+  $("qfb").className="qfb "+(ok?"ok":"bad");
+  $("qfb").innerHTML=`<b>${ok?"Right.":"Not quite."} ${q[1]?"Say it.":"Skip it."}</b>${esc(q[2])}`;
+  $("qy").disabled=$("qx").disabled=true; $("qnext").hidden=false;
+  $("qnext").textContent=qi===Q.length-1?"See my score":"Next";
+}
+$("qy").addEventListener("click",()=>answer(true)); $("qx").addEventListener("click",()=>answer(false));
+$("qnext").addEventListener("click",()=>{
+  if(qi<Q.length-1){ qi++; showQ(); return }
+  $("qbar").style.width="100%";
+  $("qcard").textContent=score>=11?`${score}/12. You're ready to film.`:score>=8?`${score}/12. Nearly there. Read the red list once more.`:`${score}/12. Have another go before you film.`;
+  $("qfb").className="qfb"; $("qy").disabled=$("qx").disabled=true;
+  $("qnext").textContent="Play again"; $("qnext").onclick=()=>{ location.hash="rules"; qi=0; score=0; $("qscore").textContent="0 right"; $("qnext").onclick=null; showQ() };
+});
+showQ();
+
+/* counters */
+if(!RM && "IntersectionObserver" in window){
+  const co=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; co.unobserve(e.target);
+    const el=e.target, n=+el.dataset.n, pre=el.dataset.pre||"", suf=el.dataset.suf||""; const t0=performance.now();
+    const tick=t=>{ const p=Math.min(1,(t-t0)/1200), v=Math.round(n*(1-Math.pow(1-p,3))); el.textContent=pre+v+suf; if(p<1) requestAnimationFrame(tick) }; requestAnimationFrame(tick) }),{threshold:.6});
+  document.querySelectorAll("[data-n]").forEach(el=>co.observe(el));
+}
+
+/* checklist */
+const boxes=[...document.querySelectorAll("#check input")];
+boxes.forEach(b=>b.addEventListener("change",()=>{ $("ready").textContent=boxes.every(x=>x.checked)?"All clear. Post it.":"" }));
+}
 </script>
 </body>
 </html>
