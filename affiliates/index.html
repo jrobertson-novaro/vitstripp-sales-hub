@@ -55,6 +55,11 @@ section.panel .eyebrow{color:color-mix(in srgb,var(--rose) 55%,var(--on-green))}
 .facts div:first-child{border-left:0}
 .facts b{display:block;font-family:var(--f-display);font-size:20px}
 .facts span{font-size:13.5px;color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.why small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+.why b{display:block;font-family:var(--f-display);font-size:19px;line-height:1.2;margin-bottom:6px}
+.why p{font-size:15px;color:var(--muted)}
 .claim{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:14px;background:var(--go-bg);border:1px solid color-mix(in srgb,var(--go) 30%,transparent)}
 .claim q{font-family:var(--f-display);font-size:clamp(18px,2.6vw,22px);quotes:"“" "”";color:var(--ink)}
 .copy{flex:none;font:600 13px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
@@ -84,6 +89,17 @@ section.panel .eyebrow{color:color-mix(in srgb,var(--rose) 55%,var(--on-green))}
 .btn{font:600 15px var(--f-body);padding:11px 18px;border-radius:999px;border:0;background:var(--rose);color:#fff;cursor:pointer;white-space:nowrap}
 .out{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
 .out .hook{font-family:var(--f-display);font-size:clamp(20px,3vw,26px);line-height:1.25}
+.stepq{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
+.stepq span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;font-size:12.5px;font-weight:700;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14.5px var(--f-body);padding:10px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.chip[aria-checked="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.chip:focus-visible,.copy:focus-visible,.gen select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.fmt{max-width:340px}
+.hooks-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hooks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.hooks li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--paper);border-radius:12px;padding:12px 14px}
+.hooks q{font-family:var(--f-display);font-size:clamp(18px,2.6vw,22px);line-height:1.25;quotes:"“" "”"}
 .beats{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .beats li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:15px}
 .beats li b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);padding-top:3px}
@@ -104,7 +120,8 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
 @media (max-width:720px){
   .facts{grid-template-columns:repeat(2,1fr)} .facts div:nth-child(3){border-left:0} .facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .steps{grid-template-columns:1fr 1fr} .rules,.qa,.win{grid-template-columns:1fr}
-  .gen .ctl{grid-template-columns:1fr} .claim{flex-direction:column;align-items:flex-start}
+  .why{grid-template-columns:1fr}
+  .gen .ctl{grid-template-columns:1fr} .fmt{max-width:none} .hooks li{flex-direction:column} .claim{flex-direction:column;align-items:flex-start}
   .beats li{grid-template-columns:1fr;gap:0}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
@@ -117,7 +134,7 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
   <a class="nav" href="#product">The product</a>
   <a class="nav" href="#rules">Say / don't say</a>
   <a class="nav" href="#formula">Video formula</a>
-  <a class="nav" href="#generator">Hook generator</a>
+  <a class="nav" href="#generator">Hook builder</a>
   <a class="nav" href="#working">What's working</a>
   <a class="nav" href="#comments">Comments</a>
 </div></header>
@@ -127,78 +144,71 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
   <div class="wrap stack" style="gap:18px">
     <p class="eyebrow">Affiliate pack · TikTok Shop UK</p>
     <h1>Gluco Control+ in two minutes.</h1>
-    <p class="lede">Everything you need to make a video that sells and stays inside the rules. Read the product, learn the one claim, then use the hook generator to get going.</p>
+    <p class="lede">A guava strip you put on your tongue before a carb-heavy meal. Here's what it is, why it sells, what to say, and a hook builder to get your first video made.</p>
+    <div class="why">
+      <div><small>What it is</small><b>Two guava strips, just before you eat.</b><p>Each strip has Reducose®, a white mulberry leaf extract, plus chromium. Melts on the tongue in seconds: no water, no tablets. 30 strips in a pocket tin.</p></div>
+      <div><small>Why it's good</small><b>Real science, not hype.</b><p>Reducose® is made by Phynova, founded in Oxford, UK. It's been studied in 15+ human clinical studies, used in over 450 million servings since 2019, and won ingredient awards in Asia and the USA.</p></div>
+      <div><small>Why it'll sell</small><b>Everyone eats carbs. Nobody else is selling this.</b><p>No one else on TikTok Shop UK sells white mulberry. It's a strip you can show on camera, it fits every pasta night, meal deal and Christmas dinner, and it works out at about £2 a meal.</p></div>
+    </div>
   </div>
 </section>
 
 <section id="product">
   <div class="wrap stack" style="gap:16px">
     <p class="eyebrow">The product</p>
-    <h2>A guava strip you put on your tongue before a carb-heavy meal.</h2>
-    <p class="lede">Gluco Control+ by vitstripp is a food supplement. Each strip has Reducose®, a white mulberry leaf extract made using only water, plus chromium. It melts in seconds. No water, no tablets.</p>
+    <h2>Four facts to know before you film.</h2>
     <div class="facts">
       <div><b>2 strips</b><span>one serving, taken together</span></div>
       <div><b>Before you eat</b><span>2–3 minutes before a meal, as the tin says</span></div>
       <div><b>No water</b><span>melts on the tongue, guava flavour</span></div>
       <div><b>15 servings</b><span>30 strips in a pocket tin</span></div>
     </div>
-    <p class="muted" style="color:var(--muted)">Best with carb-heavy meals: bread, pasta, rice, potatoes, pizza, the Christmas dinner. Reducose® is made by Phynova, founded in Oxford, UK, studied in 15+ human clinical studies, and has been in over 450 million servings since 2019.</p>
-  </div>
-</section>
-
-<section class="panel">
-  <div class="wrap stack" style="gap:16px">
-    <p class="eyebrow">The one claim</p>
-    <h2>Learn this sentence. Never change a word.</h2>
-    <div class="claim">
-      <q id="claim">Chromium contributes to the maintenance of normal blood glucose levels.</q>
-      <button class="copy" type="button" data-copy="Chromium contributes to the maintenance of normal blood glucose levels.">Copy</button>
-    </div>
-    <p class="lede">This is the only health claim we're allowed to make, and it belongs to the chromium. Everything else you say is about the product (strip, guava, two strips, no water), your own experience, or how it fits into your life.</p>
+    <p style="color:var(--muted)">Best with carb-heavy meals: bread, pasta, rice, potatoes, pizza, the Christmas dinner.</p>
   </div>
 </section>
 
 <section id="rules">
   <div class="wrap stack" style="gap:18px">
     <p class="eyebrow">Say / don't say</p>
-    <h2>Stay green and your video stays up.</h2>
-    <p class="lede">TikTok checks supplement videos hard. One wrong word and the video loses its product link or gets taken down, and repeat breaches hit your account. These rules follow TikTok Shop's content policy and UK advertising law.</p>
+    <h2>Talk about food and how it fits your day. Not health.</h2>
+    <p class="lede">TikTok checks supplement videos hard. One wrong word and the video loses its product link or gets taken down. The easy rule: talk about the meal, the moment and the strip, never about what it does to your body.</p>
     <div class="rules">
       <div class="rule go"><h3><i></i>Say freely</h3><ul>
-        <li>The chromium claim, word for word</li>
-        <li>"A food supplement", "guava strips", "no water needed"</li>
-        <li>"Two strips before a carb-heavy meal"</li>
-        <li>White mulberry leaf extract, made using only water</li>
-        <li>Award-winning ingredient, 15+ human clinical studies</li>
-        <li>Over 450 million servings since 2019</li>
-        <li>Your routine and how it fits your day: "it lives in my bag"</li>
-        <li>Love your food, enjoy your pasta, a smarter choice</li>
+        <li>"Two guava strips before a carb-heavy meal"</li>
+        <li>"No water, melts in seconds, lives in my bag"</li>
+        <li>"A food supplement" and "white mulberry leaf extract"</li>
+        <li>"15+ human clinical studies", "over 450 million servings", "award-winning ingredient"</li>
+        <li>Your routine and your story: "part of my lunch now", "I'm not giving up pasta"</li>
       </ul></div>
       <div class="rule stop"><h3><i></i>Never say or show</h3><ul>
-        <li>Weight loss, fat burning, slimming, "drop a dress size", before-and-after photos</li>
-        <li>Ozempic, Mounjaro, Wegovy, GLP-1, "jabs", "nature's Ozempic"</li>
-        <li>Diabetes, prediabetes, insulin resistance, "lowers blood sugar"</li>
-        <li>Treats, cures, prevents, reverses, fixes</li>
-        <li>"Carb blocker", "blocks carbs or sugar", "guaranteed", "proven to"</li>
-        <li>Anti-ageing, collagen, wrinkles</li>
-        <li>Doctors, nurses, pharmacists, white coats or "doctor approved"</li>
-        <li>Study percentages (42%, 75% and so on) in captions or on screen</li>
-        <li>Anything aimed at under-18s</li>
+        <li>Weight loss, slimming, fat burning, before-and-after photos</li>
+        <li>Ozempic, Mounjaro, GLP-1, "jabs", "nature's Ozempic"</li>
+        <li>Diabetes, insulin, "lowers blood sugar", "stops spikes", "carb blocker"</li>
+        <li>Treats, cures, prevents, guaranteed, proven, "doctor approved"</li>
+        <li>Study percentages (42%, 75%) in captions or on screen</li>
       </ul></div>
       <div class="rule care"><h3><i></i>Handle with care</h3><ul>
         <li><b>Your experience is fine, as experience:</b> "I didn't hit the 3pm wall today" is a story. "It stops the 3pm crash" is a claim.</li>
-        <li><b>Glucose monitors:</b> you can show yours and say what you're doing. Don't turn a reading into a result ("look, it lowered my sugar").</li>
-        <li><b>Always label it:</b> you earn commission, so it's an ad. Keep TikTok's content disclosure switched on, and add #ad if you got a free sample.</li>
-        <li><b>Prices:</b> say "check the orange basket for today's price". Don't promise a discount or a "was" price.</li>
+        <li><b>Glucose monitors:</b> show yours and say what you're doing. Don't turn a reading into a result ("look, it lowered my sugar").</li>
+        <li><b>Label it:</b> keep TikTok's content disclosure on, and add #ad if you got a free sample.</li>
+        <li><b>Prices:</b> say "check the orange basket for today's price". Don't promise a discount.</li>
       </ul></div>
+    </div>
+    <div class="claim">
+      <div class="stack" style="gap:6px">
+        <small style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--go)">Optional: the one health line</small>
+        <q>Chromium contributes to the maintenance of normal blood glucose levels.</q>
+        <p style="font-size:14.5px;color:var(--muted)">You don't need to explain chromium, and most videos won't use this. But if someone asks "does it actually do anything?", this is the only health sentence allowed. Use it word for word.</p>
+      </div>
+      <button class="copy" type="button" data-copy="Chromium contributes to the maintenance of normal blood glucose levels.">Copy</button>
     </div>
     <h3 style="margin-top:10px">Quick swaps</h3>
     <table class="swap">
       <thead><tr><th>Instead of</th><th>Say</th></tr></thead>
       <tbody>
-        <tr><td>"It lowers your blood sugar"</td><td>"Chromium contributes to the maintenance of normal blood glucose levels"</td></tr>
+        <tr><td>"It lowers your blood sugar"</td><td>"It's made for carb-heavy meals"</td></tr>
         <tr><td>"Helps you lose weight"</td><td>"Means I can still enjoy my pasta"</td></tr>
-        <tr><td>"Blocks the carbs"</td><td>"Made for carb-heavy meals"</td></tr>
+        <tr><td>"Blocks the carbs"</td><td>"Two strips before the big meals"</td></tr>
         <tr><td>"Cures sugar cravings"</td><td>"I just wasn't thinking about snacks"</td></tr>
         <tr><td>"Better than Ozempic"</td><td>Don't mention it at all</td></tr>
       </tbody>
@@ -222,27 +232,27 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
 
 <section id="generator">
   <div class="wrap stack" style="gap:16px">
-    <p class="eyebrow">Hook generator</p>
-    <h2>Pick an angle and a format. Get a script.</h2>
-    <p class="lede">Every line here is already inside the rules. Change the words to sound like you, but keep the meaning.</p>
+    <p class="eyebrow">Hook builder</p>
+    <h2>Pick who you're talking to. Pick their problem. Get the hook.</h2>
+    <p class="lede">The best videos start with a moment people recognise, not the product. Choose your audience, choose the pain point they'd nod along to, and you'll get three hooks and a script. Every line is already inside the rules: change the words to sound like you, keep the meaning.</p>
     <div class="gen">
-      <div class="ctl">
-        <label>Angle<select id="g-angle"></select></label>
-        <label>Format<select id="g-format"></select></label>
-        <button class="btn" id="g-go" type="button">Give me a hook</button>
-      </div>
+      <div class="stepq"><span>1</span>Who are you talking to?</div>
+      <div class="chips" id="g-aud" role="radiogroup" aria-label="Audience"></div>
+      <div class="stepq"><span>2</span>What's their problem?</div>
+      <div class="chips" id="g-pain" role="radiogroup" aria-label="Pain point"></div>
+      <div class="stepq"><span>3</span>How do you want to film it?</div>
+      <label class="fmt">Format<select id="g-format"></select></label>
       <div class="out" aria-live="polite">
-        <p class="hook" id="g-hook"></p>
+        <div class="hooks-head"><b>Three hooks to try</b><button class="copy" type="button" id="g-shuffle">New hooks</button></div>
+        <ol class="hooks" id="g-hooks"></ol>
         <ol class="beats">
           <li><b>Problem</b><span id="g-problem"></span></li>
           <li><b>In use</b><span id="g-use"></span></li>
+          <li><b>Film it</b><span id="g-tip"></span></li>
           <li><b>CTA</b><span id="g-cta"></span></li>
           <li><b>Caption</b><span id="g-caption"></span></li>
         </ol>
-        <div class="row">
-          <button class="copy" type="button" id="g-copy-hook">Copy hook</button>
-          <button class="copy" type="button" id="g-copy-all">Copy full script</button>
-        </div>
+        <div class="row"><button class="copy" type="button" id="g-copy-all">Copy full script</button></div>
       </div>
     </div>
   </div>
@@ -252,12 +262,13 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
   <div class="wrap stack" style="gap:16px">
     <p class="eyebrow">What's working on TikTok Shop UK</p>
     <h2>What top supplement videos have in common.</h2>
-    <p class="lede">From the best-selling supplement videos on TikTok Shop UK over the last 30 days (Kalodata, December 2026).</p>
+    <p class="lede">From the best-selling supplement videos on TikTok Shop UK over the last 30 days (Kalodata, 9 December 2026).</p>
     <div class="win">
       <div><b>Small creators win</b><span>Most top sellers have 1k–50k followers, several under 5k. You don't need a big following.</span></div>
       <div><b>30 to 55 seconds</b><span>The sweet spot. Short skits and longer "diary" videos also work, but start here.</span></div>
       <div><b>"Sound familiar?" hooks</b><span>Open on a list of moments people recognise: the 3pm crash, the pasta coma, the office cake.</span></div>
       <div><b>Curiosity and reveals</b><span>"Honestly, what the…" or "Had you in the first half" keeps people watching to see the product.</span></div>
+      <div><b>Friend-to-friend hooks</b><span>This month's top supplement videos open like a tip from a mate: "woman to woman…", "so glad my bestie put me onto these", "didn't expect this little strip to be so convenient".</span></div>
       <div><b>Reply to comments</b><span>Answer a real comment with a new video. Easy to make and it ranks well.</span></div>
       <div><b>Routine and diaries</b><span>"Part of my routine" and "week 2 update" beat hard selling. Show it living in your day.</span></div>
       <div><b>Value per meal</b><span>Cheaper supplements sell at £7–£20, so frame it: 15 servings a tin, about £2 a meal.</span></div>
@@ -271,7 +282,7 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
     <p class="eyebrow">Comments</p>
     <h2>What people will ask, and what you say.</h2>
     <div class="qa">
-      <div><b>"Does it work?"</b><p>"It's been studied in 15+ human clinical studies and has been in over 450 million servings. Chromium contributes to the maintenance of normal blood glucose levels."</p></div>
+      <div><b>"Does it work?"</b><p>"The main ingredient has been in 15+ human clinical studies and over 450 million servings. And chromium contributes to the maintenance of normal blood glucose levels."</p></div>
       <div><b>"I'm diabetic / on medication. Can I take it?"</b><p>"Please check with your GP or pharmacist first." Nothing more.</p></div>
       <div><b>"Will it help me lose weight?"</b><p>"It's not a weight-loss product. It's for enjoying your meals."</p></div>
       <div><b>"Is it like Ozempic?"</b><p>"No, it's nothing like a medicine. It's a mulberry leaf extract you take just before food."</p></div>
@@ -290,7 +301,7 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
     <h2>Five-second check.</h2>
     <ul class="check">
       <li>No weight loss, diabetes, Ozempic or "lowers sugar" in the words, captions, hashtags or on screen</li>
-      <li>If there's a health line, it's the chromium claim word for word</li>
+      <li>No health promises. If there's a health line at all, it's the chromium one, word for word</li>
       <li>Two strips, shown before the meal</li>
       <li>Content disclosure on, #ad if you got a free sample</li>
       <li>Product linked, and the CTA says "orange basket" or "linked below"</li>
@@ -307,73 +318,95 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
 </footer>
 
 <script>
-const ANGLES = {
-  slump:{name:"3pm slump (office)",
-    hooks:["Me at 3pm after a meal deal vs me now.","Nobody warns you the meal deal comes with a free nap.","Things in my desk drawer that get me through the afternoon.","POV: the office cake comes round and you're ready.","If your lunch is a sandwich, crisps and a coffee, watch this."],
-    problem:["The sandwich-crisps-coffee lunch and the heavy, foggy afternoon after it.","Someone's birthday cake at 2pm, every single week."],
-    use:"Tin out of your desk drawer, two strips on your tongue, then you eat lunch on camera.",
-    caption:"Desk drawer essential 🍃 #mealdeal #officelife #wfh #ad"},
-  carbs:{name:"Carb lovers",
-    hooks:["This bowl of rice is basically two cans of fizzy drink. I'm still eating it.","I'm not giving up pasta. Here's what I do instead.","Why am I putting a strip on my tongue before pasta?","Bread, pasta, rice, potatoes. I'm eating all of it.","Friday chippy rules in my house."],
-    problem:["You love carbs and you're not giving them up for anyone.","Pasta night, curry night, the chippy: the meals you actually look forward to."],
-    use:"Two strips on your tongue, then straight into a big plate of pasta, rice or chips.",
-    caption:"Still eating the pasta 🍝 #pasta #foodtok #carbs #ad"},
-  party:{name:"Christmas and party season",
-    hooks:["Christmas dinner plan: eat all of it.","Things I'm packing for the work Christmas do.","POV: it's the Boxing Day buffet and you came prepared.","Mince pie season is here. Here's my plan.","My Secret Santa idea for the friend who has everything."],
-    problem:["Work dos, mince pies, buffets and the biggest dinner of the year, all in a few weeks.","Every plate in December is a carb plate."],
-    use:"Tin in your coat or clutch, two strips before you sit down, then you enjoy the food.",
-    caption:"Party season sorted 🎄 #christmas #workchristmasparty #ad"},
-  gym:{name:"Gym and meal prep",
-    hooks:["I'm a gym girl and this is what I do before a carb-heavy meal.","Rice and chicken, rice and chicken. Here's my one change.","What I take before my post-gym carbs.","Meal prep Sunday, but with one extra step.","Carbs aren't the enemy. Here's how I fit them in."],
-    problem:["Carbs are in the plan, but you want to feel in control of them.","Meal-prep boxes full of rice, every day."],
-    use:"Two strips on your tongue, then your meal-prep box of rice and chicken.",
-    caption:"Meal prep, one extra step 💪 #mealprep #gymtok #ad"},
-  monitor:{name:"Glucose monitor curious",
-    hooks:["I wore a glucose monitor and tested the same breakfast twice.","Rating every 'healthy' breakfast by what it did to my glucose.","Porridge is not the health food you think it is.","Chicken nuggets spike your blood sugar. Chicken doesn't. Here's why.","What happened when I put a glucose monitor on for a week."],
-    problem:["Some 'healthy' foods aren't as gentle as you think.","You've got a monitor on and you're curious what your food does."],
-    use:"Show the monitor and the app, two strips before the meal, eat, check back later. Describe what you see, no medical talk.",
-    caption:"Glucose monitor diaries 📈 #glucosemonitor #cgm #ad"},
-  bag:{name:"Bag essentials and busy life",
-    hooks:["Things in my handbag that make me look like I've got my life together.","What's in my bag, but it's actually useful.","Mum life: eating whatever the kids leave on the plate.","Restaurant tonight. Here's what's in my pocket.","No water, no tablets. Just a guava strip."],
-    problem:["Eating on the go, eating out and eating leftovers off the kids' plates.","You want something small that lives in your bag, not another tub of tablets."],
-    use:"Tin out of the bag, two strips on your tongue at the table, then you eat.",
-    caption:"In my bag, always 👜 #whatsinmybag #mumlife #ad"}
+const AUD = {
+  office:{name:"Office and desk workers", caption:"Desk drawer essential 🍃 #mealdeal #officelife #wfh #ad", pains:[
+    {name:"The meal deal nap", problem:"The sandwich, crisps and coffee lunch, then a heavy, foggy afternoon.", use:"Tin out of the desk drawer, two strips on your tongue, then the meal deal on camera.",
+     hooks:["Nobody warns you the meal deal comes with a free nap.","Sandwich, crisps, coffee. Then I'm useless till 5.","If your lunch comes in a cardboard triangle, watch this.","Me at 3pm after a meal deal vs me now.","The most dangerous words in an office: 'shall we do Greggs?'"]},
+    {name:"Office cake, every week", problem:"Somebody's birthday, somebody's leaving, somebody baked. There's always cake.", use:"Two strips while the cake's being cut, then you take a slice.",
+     hooks:["There's cake in the office kitchen again. Third time this week.","POV: someone says 'there's cake in the kitchen' and you're prepared.","Things you only get if your office does cake every Friday.","I've worked out why everyone's quiet at 3pm. It's the cake."]},
+    {name:"Lunch at my desk in 5 minutes", problem:"No proper break, lunch eaten one-handed between meetings.", use:"Strips out of your pocket mid-meeting-day, then lunch at the desk.",
+     hooks:["I eat lunch at my desk in six minutes. This lives in my drawer.","Desk drawer tour, but it's actually useful.","No water, no tablets, no faff. A guava strip before lunch.","Back-to-back meetings, lunch at the desk. My one rule."]}]},
+  carbs:{name:"Foodies and carb lovers", caption:"Still eating the pasta 🍝 #pasta #foodtok #carbs #ad", pains:[
+    {name:"Not giving up carbs", problem:"Every plan says cut the carbs. You love them and you're not giving them up.", use:"Two strips on your tongue, then straight into a big plate of pasta, rice or chips.",
+     hooks:["Every diet says cut carbs. I said no.","I'm not giving up bread. Don't ask me to.","Bread, pasta, rice, potatoes. I'm eating all of it.","Low carb? In this economy? With this much garlic bread?"]},
+    {name:"The pasta coma", problem:"A big bowl of pasta, and then you're done for the evening.", use:"Two strips, wait a couple of minutes, then the big bowl of carbonara.",
+     hooks:["The pasta coma is real and I'm done pretending it isn't.","Why am I putting a strip on my tongue before pasta?","Big bowl of carbonara. One extra step first.","If you've ever needed a lie-down after lasagne, this is for you."]},
+    {name:"Takeaway night", problem:"Friday chippy, curry night, pizza: the meals you actually look forward to.", use:"Strips out while the takeaway's being unpacked, then you dig in.",
+     hooks:["Friday chippy rules in my house.","This bowl of rice is basically two cans of fizzy drink. I'm still eating it.","Takeaway night, but I've got a plan.","Rating my local takeaways, but there's one thing I do first."]}]},
+  mums:{name:"Mums and busy women", caption:"In my bag, always 👜 #mumlife #whatsinmybag #ad", pains:[
+    {name:"Eating the kids' leftovers", problem:"Your lunch is cold fish fingers and half a jam sandwich off someone else's plate.", use:"Tin out of the bag, two strips, then the leftovers (be honest).",
+     hooks:["Mum diet: cold fish fingers off someone else's plate.","I haven't eaten a hot meal since 2019.","Things nobody tells you: you'll live on your kids' crusts.","What I eat in a day as a mum, and yes, the crusts count."]},
+    {name:"Toast for dinner again", problem:"Feeding everyone else, then grabbing whatever's quick for yourself.", use:"Two strips while the toaster's on, then the toast.",
+     hooks:["Dinner tonight was toast. Again.","When you've fed everyone else, this is what you eat.","Busy mum lunch: whatever's left in the cupboard.","The only thing I do for myself before dinner."]},
+    {name:"Life on the go", problem:"School run, work, clubs, eating in the car and out of your bag.", use:"Tin out of the handbag at the table or in the car, two strips, then you eat.",
+     hooks:["Things in my handbag that make me look like I've got my life together.","What's in my bag, but it's actually useful.","Restaurant tonight. Here's what's in my pocket.","No water, no tablets. A guava strip that lives in my bag."]}]},
+  gym:{name:"Gym and meal prep", caption:"Meal prep, one extra step 💪 #mealprep #gymtok #ad", pains:[
+    {name:"Carbs are in the plan", problem:"Carbs fuel your training, but you want to feel in control of them.", use:"Two strips on your tongue, then your post-gym rice and chicken.",
+     hooks:["Carbs aren't the enemy. Here's how I fit them in.","Post-gym carbs, but I do one thing first.","I eat a lot of rice and I'm not sorry.","What I do before my biggest carb meal of the day."]},
+    {name:"Meal prep boredom", problem:"Twelve boxes of rice and chicken, every single week.", use:"Box out of the fridge, two strips, then you eat it on camera.",
+     hooks:["Rice and chicken, rice and chicken. Here's my one change.","Meal prep Sunday, but with one extra step.","What twelve boxes of rice look like, and what I do before each one.","Meal prep tip nobody gives you."]},
+    {name:"Cheat meal / refeed day", problem:"The planned pizza night you've earned.", use:"Two strips before the pizza box opens.",
+     hooks:["Cheat meal tonight. Here's my one rule.","Refeed day. Pizza. Two strips first.","I don't do cheat days. I do planned pizza.","The gym bro guide to a Friday night takeaway."]}]},
+  curious:{name:"Wellness and glucose-curious", caption:"Glucose monitor diaries 📈 #glucosemonitor #cgm #ad", pains:[
+    {name:"Wearing a glucose monitor", problem:"You've got a monitor on and you're curious what your food is doing.", use:"Show the monitor and app, two strips before the meal, eat, check back later. Describe what you see, no medical talk.",
+     hooks:["I wore a glucose monitor and ate the same breakfast twice.","Rating every 'healthy' breakfast by what my glucose monitor showed.","What my glucose monitor showed me about porridge.","Day 3 of wearing a glucose monitor and I have questions."]},
+    {name:"'Healthy' food that isn't", problem:"Some 'healthy' foods aren't as gentle as you think.", use:"The 'healthy' food on the counter, two strips, then you eat it anyway.",
+     hooks:["Porridge is not the health food you think it is.","Granola is just biscuits in a bowl. Fight me.","Your 'healthy' smoothie has a secret.","Foods I thought were healthy until I wore a glucose monitor."]},
+    {name:"Building a routine", problem:"You like habits that are easy to keep.", use:"Strips as part of your lunch routine, same time every day.",
+     hooks:["Wellness habits that actually stuck this year.","Part of my routine now: guava strips before lunch.","Week 1 update: same meal, same time, two strips first.","The easiest habit I've ever kept."]}]},
+  party:{name:"Christmas and party season", caption:"Party season sorted 🎄 #christmas #christmasdinner #ad", pains:[
+    {name:"Christmas dinner", problem:"The biggest carb plate of the year, and you're having all of it.", use:"Two strips before you sit down, then the full plate.",
+     hooks:["Christmas dinner plan: eat all of it.","Roasties, Yorkshires, stuffing, pigs in blankets. Yes to all of it.","POV: you're going back for thirds on Christmas Day.","My one Christmas dinner rule."]},
+    {name:"Work dos and nights out", problem:"Buffets, canapés and party food, several nights a week.", use:"Tin in your coat or clutch, two strips before the buffet.",
+     hooks:["Things I'm packing for the work Christmas do.","What's in my clutch for the Christmas party.","Christmas party buffet: I came prepared.","Getting ready for the work do, but I'm being smart about it."]},
+    {name:"Mince pie season", problem:"Mince pies, selection boxes and the Boxing Day buffet, all in a few weeks.", use:"Two strips, then the mince pie (or three).",
+     hooks:["Mince pie count this week: don't ask.","Boxing Day buffet. Round two.","Mince pie season is here. Here's my plan.","New year, same love of bread. Here's my plan."]}]}
 };
 const FORMATS = {
   talk:{name:"Talking head", tip:"Straight to camera, one take, natural light."},
-  wiedi:{name:"What I eat in a day", tip:"Clips of each meal, the strips before the carb-heavy one."},
-  pov:{name:"POV / skit", tip:"Act out the moment: the cake arrives, the tin comes out."},
+  pov:{name:"POV / skit", tip:"Act out the moment first (the cake arrives, the menu lands), then the tin comes out."},
+  wiedi:{name:"What I eat in a day", tip:"Clips of each meal, strips before the carb-heavy one."},
   bag:{name:"What's in my bag / desk", tip:"Tip things out one by one, the tin last."},
+  reveal:{name:"Sound familiar? list", tip:"Put 3 moments on screen ('the meal deal nap, the pasta coma…'), then bring the tin out."},
+  greenscreen:{name:"Green screen myth-bust", tip:"Food behind you, you react, then show the strips."},
   monitor:{name:"Glucose monitor test", tip:"Same meal on two days, show the app, describe the line, no claims."},
-  greenscreen:{name:"Green screen myth-bust", tip:"Food behind you, you react: 'this is basically sugar'."},
-  reply:{name:"Comment reply", tip:"Start with 'Replying to @…' and answer a real question, using the comment answers below."},
   diary:{name:"Testing diary", tip:"'Week 1 update': same meal, same time, what you noticed. Experience only, no results."},
-  reveal:{name:"Sound familiar? list", tip:"List 3 moments on screen ('the 3pm crash, the pasta coma…'), then bring the tin out."}
+  reply:{name:"Comment reply", tip:"Start with 'Replying to @…' and answer a real question using the comment answers below."}
 };
 const CTAS = ["It's in the orange basket if you want to try it.","I've linked it below.","Tap the basket. Guava, by the way.","It's linked. Two strips, that's it."];
 const $=id=>document.getElementById(id), pick=a=>a[Math.floor(Math.random()*a.length)];
-const angleSel=$("g-angle"), fmtSel=$("g-format");
-for(const [k,v] of Object.entries(ANGLES)) angleSel.add(new Option(v.name,k));
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let aud="carbs", pain=0;
+const fmtSel=$("g-format");
 for(const [k,v] of Object.entries(FORMATS)) fmtSel.add(new Option(v.name,k));
-let last="";
+function chips(el,items,cur,on){
+  el.innerHTML=items.map(([k,n])=>`<button type="button" class="chip" role="radio" aria-checked="${k==cur}" data-k="${esc(k)}">${esc(n)}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest(".chip"); if(b) on(b.dataset.k)};
+}
+function drawAud(){ chips($("g-aud"),Object.entries(AUD).map(([k,v])=>[k,v.name]),aud,k=>{aud=k;pain=0;drawAud();drawPain();gen()}) }
+function drawPain(){ chips($("g-pain"),AUD[aud].pains.map((p,i)=>[String(i),p.name]),String(pain),k=>{pain=+k;drawPain();gen()}) }
+let hooks=[];
 function gen(){
-  const a=ANGLES[angleSel.value], f=FORMATS[fmtSel.value];
-  let h; do{h=pick(a.hooks)}while(h===last && a.hooks.length>1); last=h;
-  $("g-hook").textContent="“"+h+"”";
-  $("g-problem").textContent=pick(a.problem);
-  $("g-use").textContent=a.use+" Format tip: "+f.tip;
+  const a=AUD[aud], p=a.pains[pain], f=FORMATS[fmtSel.value];
+  hooks=shuffle(p.hooks).slice(0,3);
+  $("g-hooks").innerHTML=hooks.map((h,i)=>`<li><q>${esc(h)}</q><button class="copy" type="button" data-i="${i}">Copy</button></li>`).join("");
+  $("g-problem").textContent=p.problem;
+  $("g-use").textContent=p.use;
+  $("g-tip").textContent=f.tip;
   $("g-cta").textContent=pick(CTAS);
   $("g-caption").textContent=a.caption;
 }
-angleSel.onchange=gen; fmtSel.onchange=gen; $("g-go").onclick=gen; gen();
+$("g-hooks").onclick=e=>{const b=e.target.closest("button[data-i]"); if(b) copy(b,hooks[+b.dataset.i])};
+fmtSel.onchange=gen; $("g-shuffle").onclick=gen;
+drawAud(); drawPain(); gen();
 function copy(btn,text){
   const done=()=>{btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent="Copied";btn.classList.add("done");setTimeout(()=>{btn.textContent=btn.dataset.l;btn.classList.remove("done")},1500)};
   const fallback=()=>{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}t.remove();if(ok)done();else{btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent="Copy blocked: select the text";setTimeout(()=>{btn.textContent=btn.dataset.l},2500)}};
   try{ navigator.clipboard ? navigator.clipboard.writeText(text).then(done,fallback) : fallback() }catch(_){ fallback() }
 }
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b,b.dataset.copy));
-$("g-copy-hook").onclick=e=>copy(e.target,$("g-hook").textContent.replace(/[“”]/g,""));
-$("g-copy-all").onclick=e=>copy(e.target,["HOOK: "+$("g-hook").textContent.replace(/[“”]/g,""),"PROBLEM: "+$("g-problem").textContent,"IN USE: "+$("g-use").textContent,"CTA: "+$("g-cta").textContent,"CAPTION: "+$("g-caption").textContent].join("\n"));
+$("g-copy-all").onclick=e=>copy(e.target,["AUDIENCE: "+AUD[aud].name+" / "+AUD[aud].pains[pain].name,"HOOK OPTIONS:\n- "+hooks.join("\n- "),"PROBLEM: "+$("g-problem").textContent,"IN USE: "+$("g-use").textContent,"FILM IT: "+$("g-tip").textContent,"CTA: "+$("g-cta").textContent,"CAPTION: "+$("g-caption").textContent].join("\n"));
 </script>
 </body>
 </html>
